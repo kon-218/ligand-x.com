@@ -11,6 +11,9 @@ const { GUIDES } = require("../ligand-x-assets/guides.js");
 const { GETTING_STARTED_PAGES } = require("../ligand-x-assets/getting-started.js");
 const { COMPANY } = require("../ligand-x-assets/company.js");
 const { LEGAL_PAGES } = require("../ligand-x-assets/legal.js");
+const { resolveRelease, releaseScript } = require("./release.js");
+
+const RELEASE = resolveRelease();
 
 const pageFromCopy = (route) => {
   const block = SITE_COPY[route.id];
@@ -481,7 +484,7 @@ const replaceMeta = (template, page) => {
     )
     .replace(
       "</head>",
-      `${seoStyle}\n  <script type="application/ld+json">${structuredData(page)}</script>\n</head>`,
+      `${seoStyle}\n  ${releaseScript(RELEASE)}\n  <script type="application/ld+json">${structuredData(page)}</script>\n</head>`,
     )
     .replace('<div id="root"></div>', `<div id="root">${staticContent(page)}\n  </div>`);
 
@@ -523,6 +526,9 @@ copyDirectory(path.join(ROOT, "ligand-x-assets"), path.join(DIST, "ligand-x-asse
 fs.copyFileSync(path.join(ROOT, "robots.txt"), path.join(DIST, "robots.txt"));
 fs.copyFileSync(path.join(ROOT, "CNAME"), path.join(DIST, "CNAME"));
 fs.writeFileSync(path.join(DIST, ".nojekyll"), "");
+// What this deployment advertises, read back by the deploy workflow's scheduled
+// check so it redeploys only when GitHub's latest release has moved.
+fs.writeFileSync(path.join(DIST, "release.json"), `${JSON.stringify(RELEASE, null, 2)}\n`);
 
 const lastModified = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -562,4 +568,4 @@ const notFound = `<!doctype html>
 `;
 fs.writeFileSync(path.join(DIST, "404.html"), notFound);
 
-console.log(`Built ${pages.length} indexable pages in ${DIST}`);
+console.log(`Built ${pages.length} indexable pages in ${DIST} (release: ${RELEASE ? RELEASE.version : "not set"})`);
