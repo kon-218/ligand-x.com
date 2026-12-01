@@ -1247,7 +1247,7 @@ const DocsPage = () => {
                   github.com/kon-218/ligand-x-launcher
                   <Icon name="external" size={11} />
                 </button>
-                <span className="tag">v0.1.4 · current release</span>
+                <span className="tag">{window.LIGANDX_RELEASE ? `${window.LIGANDX_RELEASE.version} · current release` : 'Latest release'}</span>
                 <span className="tag">launcher-first install</span>
               </div>
             </>

@@ -14,7 +14,15 @@ const syncDocumentSeo = (pageId) => {
 // Below 640px `.nav-links` is display:none and there was no replacement, so the
 // only reachable route from the header was Download. The panel renders the same
 // ROUTES list as the desktop nav — no third copy of the navigation to drift.
-const TopNav = ({ page, onNav, theme, onThemeToggle, version = "v0.1.4" }) => {
+// The current release comes from GitHub at build time (scripts/release.js);
+// a build that was not given one shows no number rather than a stale one.
+const currentRelease = () => window.LIGANDX_RELEASE || null;
+const currentReleaseLabel = () => {
+  const release = currentRelease();
+  return release ? `${release.version} · current release` : 'Latest release';
+};
+
+const TopNav = ({ page, onNav, theme, onThemeToggle, version = (currentRelease() || {}).version }) => {
   const [menuOpen, setMenuOpen] = React.useState(false);
 
   React.useEffect(() => { setMenuOpen(false); }, [page]);
@@ -54,7 +62,7 @@ const TopNav = ({ page, onNav, theme, onThemeToggle, version = "v0.1.4" }) => {
         ))}
       </nav>
       <div className="nav-right">
-        <span className="ver">{version}</span>
+        {version && <span className="ver">{version}</span>}
         <button
           className="btn btn-ghost btn-sm theme-toggle"
           title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -189,7 +197,7 @@ const Footer = () => (
       </div>
       <div className="foot-base">
         <span>© {COMPANY.copyrightYear} {COMPANY.legalName} · Core platform under PolyForm Noncommercial</span>
-        <span>v0.1.4 · current release</span>
+        <span>{currentReleaseLabel()}</span>
       </div>
     </div>
   </footer>

@@ -39,6 +39,23 @@ Pushes to `main` build the site into `dist/` and deploy that directory through
 GitHub Pages using `.github/workflows/deploy.yml`. The custom domain is set by
 `CNAME`.
 
+The version the site advertises ("vX.Y.Z · current release") is never written
+in the source. The deploy workflow reads the launcher repository's GitHub
+*latest* release (`kon-218/ligand-x-launcher`, tag `launcher-vX.Y.Z`; drafts
+and `-rc.N` prereleases are never "latest") and passes it to the build, which
+inlines it into every page as `window.LIGANDX_RELEASE` and writes
+`dist/release.json`. A production build refuses to run without it. Local and
+pull-request builds show "Latest release" without a number; to preview a
+specific one, run `LIGANDX_RELEASE_TAG=launcher-v0.1.5 npm run build`.
+Download buttons already point at `releases/latest/download/…`.
+
+A release reaches the site without a commit here: the workflow also runs
+hourly and deploys only when the latest release differs from the live
+`/release.json`. GitHub disables schedules in a public repository after 60
+days without repository activity; re-enable the workflow in the Actions tab if
+that happens, or run it by hand (`gh workflow run deploy.yml -R
+kon-218/ligand-x.com`).
+
 Every pull request runs the same `npm run build` (documentation check plus static pages) through
 `.github/workflows/build.yml`, so a broken page fails before merge and the PR has a check to merge on.
 
