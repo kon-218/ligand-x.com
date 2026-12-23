@@ -81,6 +81,10 @@
             "Prepare receptors and ligands for AutoDock Vina, run single or batch docking, inspect ranked poses and interactions, and continue selected complexes into OpenMM molecular dynamics.",
           ],
           [
+            "Let your AI assistant run the pipeline",
+            "Connect Claude Code, Codex, or Cursor to Ligand-X over MCP and let your assistant import structures, prepare inputs, and draft docking or MD plans. Plans wait for your approval — unless they fit inside a budget envelope you approved in advance, which lets the agent run without further sign-off as long as it stays under its hard limits on jobs and worker time. Anything unapproved and outside the envelope stays pending and is never submitted on its own.",
+          ],
+          [
             "Extend with licensed modules",
             "Pro modules add ADMET screening, ORCA quantum chemistry, Boltz-2 affinity prediction, ABFE and RBFE binding free energy, and REINVENT generative design — all running locally.",
           ],
