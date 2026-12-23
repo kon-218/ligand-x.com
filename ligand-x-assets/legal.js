@@ -30,9 +30,9 @@
     eyebrow: "Legal · Privacy",
     updated: UPDATED,
     desc: `How ${COMPANY.legalName} handles personal data on this website and in the Ligand-X application.`,
-    seoTitle: "Privacy Policy — Ligand-X",
+    seoTitle: "Privacy Policy — Ligand-X Website and Application",
     seoDescription:
-      "How Ligand-X Inc. handles personal data: no analytics, no tracking cookies, no telemetry in the desktop application. Contact-form data only, with GDPR and California rights.",
+      "How Ligand-X Inc. handles personal data: no analytics, no tracking cookies, no telemetry in the desktop app. Contact-form data only, GDPR rights.",
     sections: [
       {
         id: "summary",
@@ -208,9 +208,9 @@
     eyebrow: "Legal · Terms",
     updated: UPDATED,
     desc: `The terms on which ${COMPANY.legalName} provides this website and the Ligand-X software.`,
-    seoTitle: "Terms of Use — Ligand-X",
+    seoTitle: "Terms of Use — Ligand-X Website and Software",
     seoDescription:
-      "Terms of use for the Ligand-X website and software from Ligand-X Inc., including the scientific-use disclaimer, warranty disclaimer, limitation of liability, and governing law.",
+      "Terms for the Ligand-X website and software: scientific-use disclaimer, licence terms, warranty disclaimer, liability limits, and governing law.",
     sections: [
       {
         id: "acceptance",
@@ -332,9 +332,9 @@
     eyebrow: "Legal · Licensing",
     updated: UPDATED,
     desc: "Which parts of Ligand-X are free, what noncommercial means in practice, and how Pro and academic licences work.",
-    seoTitle: "Software Licence — Ligand-X core, Pro, and academic licensing",
+    seoTitle: "Software Licence — Ligand-X Core, Pro, and Academic",
     seoDescription:
-      "How Ligand-X is licensed: the core platform and launcher under PolyForm Noncommercial 1.0.0, proprietary Pro modules from Ligand-X Inc., free academic licences, and third-party component licences.",
+      "How Ligand-X is licensed: PolyForm Noncommercial 1.0.0 core and launcher, proprietary Pro modules, free academic licences, third-party components.",
     sections: [
       {
         id: "overview",

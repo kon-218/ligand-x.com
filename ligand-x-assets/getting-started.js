@@ -248,7 +248,7 @@
       eyebrow: "Documentation · Getting started",
       time: "12 min",
       desc: "Locate runtime files, edit .env.production, and understand what the launcher rewrites, preserves, or reconciles when you Start after customising.",
-      seoTitle: "Configuration — Ligand-X .env.production and launcher behaviour",
+      seoTitle: "Ligand-X Configuration: .env.production and Launcher",
       seoDescription:
         "Ligand-X configuration: find .env.production, edit ports and workers, and see what Start preserves, rewrites, or reconciles in the launcher.",
       sections: [
@@ -451,6 +451,11 @@
       path: "/docs/custom-configuration/",
       nav: false,
       kind: "hub",
+      // GitHub Pages cannot serve a 301, so this legacy URL deindexes itself and
+      // bounces browsers to the canonical page (see the redirectTo hook in
+      // scripts/build-site.js).
+      redirectTo: "/docs/configuration/",
+      noindex: true,
       eyebrow: "Documentation · Getting started",
       time: "1 min",
       desc: "This guide moved to Configuration.",

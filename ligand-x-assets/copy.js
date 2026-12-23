@@ -40,7 +40,7 @@
       seo: {
         title: "Ligand-X | Free molecular docking and MD on your hardware",
         description:
-          "Free, self-hosted computational drug discovery: AutoDock Vina docking, OpenMM molecular dynamics, and docking-to-MD workflows in one local project. No account required.",
+          "Free, self-hosted drug discovery: AutoDock Vina docking, OpenMM molecular dynamics, and docking-to-MD workflows in one local project. No cloud account.",
         introTail:
           "Ligand-X — also written Ligand X or LigandX — is free to download for Windows and Linux; macOS builds are in preview.",
         sections: [
@@ -70,7 +70,7 @@
       seo: {
         title: "Features — Ligand-X docking, MD, and discovery modules",
         description:
-          "Ligand-X capabilities: free protein preparation, pocket finding, AutoDock Vina docking, OpenMM molecular dynamics, plus optional ADMET, quantum chemistry, free energy, and generative design.",
+          "Free protein prep, pocket finding, AutoDock Vina docking, and OpenMM MD, plus licensed ADMET, quantum chemistry, free energy, and generative design.",
         sections: [
           [
             "Prepare structures and binding sites",
@@ -96,7 +96,7 @@
       seo: {
         title: "Documentation — Install and use Ligand-X",
         description:
-          "Ligand-X documentation for system requirements, installation, first launch, configuration, protein preparation, molecular docking, molecular dynamics, and API usage.",
+          "Ligand-X docs: system requirements, launcher installation, first launch, configuration, and guides for protein prep, docking, MD, and AI assistants.",
         sections: [
           [
             "Installation and configuration",
@@ -120,7 +120,7 @@
       lede:
         "The workbench is free forever. Academic licenses unlock every Pro module at no cost. Commercial Pro licenses cover the modules in your agreement.",
       seo: {
-        title: "Ligand-X editions and Pro licensing",
+        title: "Ligand-X Editions: Free, Academic, and Pro Licensing",
         description:
           "Compare the free, academic, and commercial Pro editions of Ligand-X, see which modules each unlocks, and find out how to request a license.",
         sections: [
@@ -148,7 +148,7 @@
       seo: {
         title: "Download Ligand-X for Windows and Linux — macOS in Preview",
         description:
-          "Download the free Ligand-X launcher for Windows or Linux (macOS builds in preview, no NVIDIA GPU acceleration). Install Docker, complete first launch, then open the app at localhost:8080.",
+          "Download the free Ligand-X launcher: Windows and Linux supported, macOS builds in preview (no NVIDIA GPU acceleration). Docker install, then localhost:8080.",
         sections: [
           [
             "Desktop launcher",
@@ -225,9 +225,9 @@
         lede:
           "Prepare receptors, find pockets, dock single ligands or libraries, and inspect ranked poses in one self-hosted workbench — no account, no cloud upload.",
         seo: {
-          title: "Molecular docking with AutoDock Vina — free, self-hosted — Ligand-X",
+          title: "Free Molecular Docking with AutoDock Vina — Ligand-X",
           description:
-            "Free molecular docking software with AutoDock Vina: protein prep, pocket finding, batch docking, pose review, and Send to MD — self-hosted on your own hardware.",
+            "Self-hosted docking with AutoDock Vina and Meeko: pocket finding, batch screening, pose review, Send to MD. Windows and Linux; macOS preview.",
         },
         sections: [
           [
@@ -268,9 +268,9 @@
         lede:
           "Solvate protein–ligand complexes, run minimization and production MD on your CPU or GPU, and review trajectories in the browser — self-hosted, no managed cloud.",
         seo: {
-          title: "Molecular dynamics with OpenMM — free, self-hosted — Ligand-X",
+          title: "Molecular Dynamics with OpenMM — Free, Self-Hosted",
           description:
-            "Free molecular dynamics software built on OpenMM and OpenFF: prepare complexes, run GPU MD with live progress, and inspect trajectories — including docked poses sent from Vina.",
+            "Free MD on OpenMM/OpenFF: build protein–ligand systems, run CPU or GPU trajectories with live progress and checkpoints, and hand off docked poses.",
         },
         sections: [
           [
@@ -317,7 +317,7 @@
         seo: {
           title: "Docking to MD pipeline — free automated workflow — Ligand-X",
           description:
-            "Automated docking-to-MD pipeline: prepare a target, dock with AutoDock Vina, send poses to OpenMM molecular dynamics, or run a canvas workflow — free and self-hosted.",
+            "Automated docking-to-MD: prepare a target, dock with AutoDock Vina, send poses to OpenMM MD, or wire a canvas workflow — free and self-hosted.",
         },
         sections: [
           [
