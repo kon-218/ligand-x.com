@@ -76,7 +76,8 @@ const guidePages = GUIDES.filter((guide) => CRAWLABLE_GUIDE_IDS.includes(guide.i
     guide: true,
     path: guide.path,
     title: `${guide.title} guide — Ligand-X documentation`,
-    description: `${guide.desc} Free self-hosted Ligand-X walkthrough.`,
+    description:
+      guide.seoDescription || `${guide.desc} Free self-hosted Ligand-X walkthrough.`,
     eyebrow: guide.eyebrow,
     heading: guide.title,
     intro: guide.desc,
@@ -107,6 +108,10 @@ const gettingStartedPages = GETTING_STARTED_PAGES.map((page) => ({
   path: page.path,
   title: page.seoTitle || `${page.title} — Ligand-X documentation`,
   description: page.seoDescription || page.desc,
+  // Legacy-URL hubs can deindex themselves and bounce to the canonical page —
+  // GitHub Pages has no server-side 301, so this is the static-host equivalent.
+  redirectTo: page.redirectTo,
+  noindex: page.noindex,
   eyebrow: page.eyebrow,
   heading: page.title,
   intro: page.desc,
@@ -130,7 +135,7 @@ const benchmarkPages = [
     path: "/docs/benchmarks/",
     title: "Benchmarks and validation — Ligand-X documentation",
     description:
-      "Browse reproducible Ligand-X benchmark studies by computational method, including datasets, protocols, results, and limitations.",
+      "Ligand-X benchmark methodology: pinned protocols, datasets, metrics, and reproducibility standards by method; audited results publish when locked.",
     eyebrow: "Documentation · Benchmarks and validation",
     heading: "Scientific benchmarks, method by method.",
     intro:
@@ -452,6 +457,8 @@ const seoStyle = `
 
 const replaceMeta = (template, page) => {
   const url = pageUrl(page);
+  // A legacy-URL hub points its canonical (and og:url) at the page it moved to.
+  const canonical = page.redirectTo ? `${ORIGIN}${page.redirectTo}` : url;
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`)
     .replace(
@@ -460,7 +467,7 @@ const replaceMeta = (template, page) => {
     )
     .replace(
       /<link rel="canonical" href="[^"]*" \/>/,
-      `<link rel="canonical" href="${url}" />`,
+      `<link rel="canonical" href="${canonical}" />`,
     )
     .replace(
       /<meta property="og:title" content="[^"]*" \/>/,
@@ -472,7 +479,7 @@ const replaceMeta = (template, page) => {
     )
     .replace(
       /<meta property="og:url" content="[^"]*" \/>/,
-      `<meta property="og:url" content="${url}" />`,
+      `<meta property="og:url" content="${canonical}" />`,
     )
     .replace(
       /<meta name="twitter:title" content="[^"]*" \/>/,
@@ -487,6 +494,19 @@ const replaceMeta = (template, page) => {
       `${seoStyle}\n  ${releaseScript(RELEASE)}\n  <script type="application/ld+json">${structuredData(page)}</script>\n</head>`,
     )
     .replace('<div id="root"></div>', `<div id="root">${staticContent(page)}\n  </div>`);
+
+  if (page.noindex) {
+    html = html.replace(
+      /<meta name="robots" content="[^"]*" \/>/,
+      '<meta name="robots" content="noindex" />',
+    );
+  }
+  if (page.redirectTo) {
+    html = html.replace(
+      "</head>",
+      `  <meta http-equiv="refresh" content="0; url=${page.redirectTo}" />\n</head>`,
+    );
+  }
 
   return html;
 };
@@ -531,9 +551,11 @@ fs.writeFileSync(path.join(DIST, ".nojekyll"), "");
 fs.writeFileSync(path.join(DIST, "release.json"), `${JSON.stringify(RELEASE, null, 2)}\n`);
 
 const lastModified = new Date().toISOString().slice(0, 10);
+// Deindexed pages (legacy-URL redirect stubs) must not appear in the sitemap.
+const sitemapPages = pages.filter((page) => !page.noindex);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages
+${sitemapPages
   .map(
     (page) => `  <url>
     <loc>${pageUrl(page)}</loc>
@@ -568,4 +590,4 @@ const notFound = `<!doctype html>
 `;
 fs.writeFileSync(path.join(DIST, "404.html"), notFound);
 
-console.log(`Built ${pages.length} indexable pages in ${DIST} (release: ${RELEASE ? RELEASE.version : "not set"})`);
+console.log(`Built ${pages.length} pages in ${DIST} (${sitemapPages.length} indexable; release: ${RELEASE ? RELEASE.version : "not set"})`);

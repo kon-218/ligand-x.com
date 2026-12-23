@@ -66,6 +66,8 @@
     eyebrow: "Guide · Screening",
     time: "10 min",
     desc: "Prepare a receptor and one or more ligands, define the binding site search box, run AutoDock Vina, and review ranked poses.",
+    seoDescription:
+      "Prepare a receptor and ligands, define the binding site search box, run AutoDock Vina, and review ranked poses. Free, self-hosted Ligand-X guide.",
     isPro: false,
     prereqs: [
       "A cleaned protein in your project (see the Protein cleaning guide)",
@@ -124,6 +126,8 @@
     eyebrow: "Guide · Simulation",
     time: "15 min setup",
     desc: "Solvate a protein-ligand complex, run energy minimization and equilibration, then produce an MD trajectory with live progress tracking.",
+    seoDescription:
+      "Solvate a protein-ligand complex, minimize and equilibrate, then run an MD trajectory with live progress. Free, self-hosted Ligand-X guide.",
     isPro: false,
     prereqs: [
       "A docked complex or a cleaned protein in your project",
@@ -344,6 +348,8 @@
     eyebrow: "Guide · Automation",
     time: "8 min",
     desc: "Connect Claude Code, Claude Desktop, Codex, or Cursor to a local Ligand-X workspace from the Agents page in the browser, with every calculation approved by you in Ligand-X.",
+    seoDescription:
+      "Connect Claude Code, Codex, or Cursor to a local Ligand-X workspace over MCP; every calculation approved by you in the app. Free self-hosted guide.",
     isPro: false,
     prereqs: [
       "Ligand-X running (services started from the launcher)",
