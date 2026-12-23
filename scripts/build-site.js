@@ -353,7 +353,6 @@ const structuredData = (page) => {
       downloadUrl: `${ORIGIN}/download/`,
       sameAs: [
         "https://github.com/kon-218/ligand-x-launcher",
-        "https://k-nom.com/portfolio/ligand-x/",
       ],
       applicationCategory: "ScienceApplication",
       applicationSubCategory: "Computational chemistry and computer-aided drug discovery",

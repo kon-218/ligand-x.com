@@ -126,7 +126,7 @@
         sections: [
           [
             "Free — the core workbench",
-            "Structure preparation, pocket finding, molecular docking, molecular dynamics, the molecule library, and alignment tools are free with no license file and no account.",
+            "Structure preparation, pocket finding, molecular docking, molecular dynamics, MSA, the molecule library, the visual workflow canvas, and alignment tools are free with no license file and no account.",
           ],
           [
             "Academic — every module, no cost",
