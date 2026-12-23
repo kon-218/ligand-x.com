@@ -36,7 +36,7 @@
         "Check these prerequisites before you download the launcher or pull images. Ligand-X is self-hosted: it runs in Docker on hardware you control. A GPU is optional for the Core/Free workbench and required only for certain Pro modules.",
       ],
       hardwareRows: [
-        ["OS", "Windows 10/11 (64-bit), macOS (Intel or Apple Silicon), or Linux", "Ubuntu 22.04+ or similar modern distro"],
+        ["OS", "Windows 10/11 (64-bit), Linux, or macOS (Intel or Apple Silicon, preview)", "Ubuntu 22.04+ or similar modern distro"],
         ["CPU", "4 cores / threads", "8+ cores for parallel docking or MD"],
         ["RAM", "16 GB", "32 GB+ when running GPU modules or large MD systems"],
         ["Disk (free)", "50 GB for a Core + Docking install", "100 GB+ if you pull MD or Pro images; trajectories need additional space"],

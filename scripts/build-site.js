@@ -352,7 +352,7 @@ const structuredData = (page) => {
       ],
       applicationCategory: "ScienceApplication",
       applicationSubCategory: "Computational chemistry and computer-aided drug discovery",
-      operatingSystem: ["Windows", "macOS", "Linux"],
+      operatingSystem: ["Windows", "Linux", "macOS (preview)"],
       isAccessibleForFree: true,
       softwareHelp: `${ORIGIN}/docs/`,
       featureList: [

@@ -42,7 +42,7 @@
         description:
           "Free, self-hosted computational drug discovery: AutoDock Vina docking, OpenMM molecular dynamics, and docking-to-MD workflows in one local project. No account required.",
         introTail:
-          "Ligand-X — also written Ligand X or LigandX — is free to download for Windows, macOS, and Linux.",
+          "Ligand-X — also written Ligand X or LigandX — is free to download for Windows and Linux; macOS builds are in preview.",
         sections: [
           [
             "One integrated scientific workspace",
@@ -146,9 +146,9 @@
       lede:
         "The desktop launcher installs and manages the local containerized services for you. Open Ligand-X at localhost:8080 by default. Advanced users can run the same stack directly with Docker Compose.",
       seo: {
-        title: "Download Ligand-X for Windows, macOS, and Linux",
+        title: "Download Ligand-X for Windows and Linux — macOS in Preview",
         description:
-          "Download the free Ligand-X launcher for Windows, macOS, or Linux. Install Docker, complete first launch, then open the app at localhost:8080.",
+          "Download the free Ligand-X launcher for Windows or Linux (macOS builds in preview, no NVIDIA GPU acceleration). Install Docker, complete first launch, then open the app at localhost:8080.",
         sections: [
           [
             "Desktop launcher",
@@ -227,7 +227,7 @@
         seo: {
           title: "Molecular docking with AutoDock Vina — free, self-hosted — Ligand-X",
           description:
-            "Free molecular docking software with AutoDock Vina: protein prep, pocket finding, batch docking, pose review, and Send to MD — self-hosted on Windows, macOS, or Linux.",
+            "Free molecular docking software with AutoDock Vina: protein prep, pocket finding, batch docking, pose review, and Send to MD — self-hosted on your own hardware.",
         },
         sections: [
           [
@@ -344,7 +344,7 @@
           },
           {
             q: "Can I automate multi-step runs?",
-            a: "Yes. Canvas workflows run directed graphs of modules (including docking and MD) as one job with topological ordering and automatic input injection.",
+            a: "Yes. Canvas workflows run directed graphs of modules (including docking and MD) as one durable run: topological ordering, automatic input injection, and each step executing as its own job — so runs survive restarts.",
           },
         ],
         primaryCta: { label: "Download Ligand-X", href: "/download/", nav: "download" },
