@@ -68,70 +68,44 @@ const workModes = [
 ];
 
 function DiscoveryStage() {
-  const scene = React.useRef(null);
   const [mode, choose] = React.useState(0);
   const [interactive, enable] = React.useState(false);
-  const [entered, enter] = React.useState(false);
   const item = workModes[mode];
-  React.useLayoutEffect(() => {
-    const el=scene.current;
-    const motion=matchMedia('(prefers-reduced-motion: reduce)');
-    const update=()=>{
-      const {top,height}=el.getBoundingClientRect();
-      const distance=height-el.firstElementChild.offsetHeight;
-      const t=Math.max(0,Math.min(1,(56-top)/Math.max(1,distance*.82)));
-      const p=motion.matches?Number(t>.5):t*t*(3-2*t);
-      el.style.setProperty('--reveal',p);
-      enter(p>.6);
-    };
-    update();
-    window.addEventListener('scroll',update,{passive:true});
-    window.addEventListener('resize',update);
-    motion.addEventListener('change',update);
-    return ()=>{
-      window.removeEventListener('scroll',update);
-      window.removeEventListener('resize',update);
-      motion.removeEventListener('change',update);
-    };
-  },[]);
-  function jump() {
-    const el=scene.current;
-    window.scrollBy({top:el.getBoundingClientRect().bottom-el.firstElementChild.offsetHeight-56,
-      behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  }
-  return <section ref={scene} className={'discovery '+(entered?'in-project':'')}>
-    <div className="stage">
-      <div className="stage-open" inert={entered?'':undefined}>
+  return <div className="discovery">
+    <section className="stage stage-intro">
+      <div className="stage-open">
         <h1>Computational<br/>drug discovery,<br/>connected.</h1>
         <p>{SITE_COPY.home.lede}</p>
         <div className="stage-actions">
           <a href="/download/">Download Ligand-X <Icon name="download" size={16}/></a>
-          <button onClick={jump}>Enter the workspace ↓</button>
+          <a href="#workspace">Explore the workspace ↓</a>
         </div>
       </div>
-      <div className="stage-description" inert={entered?undefined:''}>
+      <img className="stage-cover" src="/ligand-x-assets/molstar/4w52.webp" alt="Mol* rendering of T4 lysozyme L99A, PDB 4W52"/>
+      <div className="stage-base">
+        <a href="/features/">Explore all features ↗</a>
+        <span>Mol*　 /　 <a href="https://www.rcsb.org/structure/4W52">PDB 4W52</a>　 /　 T4 lysozyme L99A</span>
+      </div>
+    </section>
+    <section id="workspace" className="stage project-preview" aria-label="Workspace preview">
+      <div className="stage-description">
         <div className="stage-modes">{workModes.map((m,i)=><button key={m.title} aria-pressed={mode===i}
           onClick={()=>choose(i)}>{m.title}</button>)}</div>
         <div aria-live="polite"><h2>{item.heading}</h2><p>{item.body}</p>
         <a href={item.link}>{item.action} →</a></div>
       </div>
-      <div className="stage-window" inert={entered?undefined:''}>
-        <div className="stage-chrome">
-          <div><BrandMark/> Ligand-X <span>Example　 /　 {item.title}</span></div>
-          <aside>{item.panel()}</aside>
-          <footer>Illustrative workspace　 /　 Mol* viewer</footer>
+      <div className="stage-window">
+        <header><BrandMark/> Ligand-X <span>Example　 /　 {item.title}</span></header>
+        <aside>{item.panel()}</aside>
+        <div className="stage-display">
+          <NativeStructure interactive={interactive}/>
+          <button className="stage-rotate" aria-pressed={interactive} onClick={()=>enable(!interactive)}>
+            {interactive?'Return to still':'Open 3D viewer ↗'}
+          </button>
         </div>
-        <NativeStructure interactive={interactive}/>
-        <button className="stage-rotate" aria-pressed={interactive} onClick={()=>enable(!interactive)}>
-          {interactive?'Return to still':'Open 3D viewer ↗'}
-        </button>
       </div>
-      <div className="stage-base">
-        <a href="/features/">Explore all features ↗</a>
-        <span>Mol*　 /　 <a href="https://www.rcsb.org/structure/4W52">PDB 4W52</a>　 /　 T4 lysozyme L99A</span>
-      </div>
-    </div>
-  </section>;
+    </section>
+  </div>;
 }
 
 const HomePage = () => <div className="lx">

@@ -101,7 +101,7 @@ The checked-in release dates keep local builds offline. Add curated titles and
 summaries to scripts/history.js after verifying the public release notes.
 Unrecognised stable releases link directly to the official notes.
 
-The immersive opening uses the same Mol* capture through the scroll transition.
+The immersive opening scrolls normally into a separate workspace preview.
 Choose Open 3D viewer to initialise the interactive viewer. The surrounding
 workspace is an illustration. Regenerate the chain A figure with
 `node scripts/structure-figure.js` after checking the bundled 4W52 PDB.
