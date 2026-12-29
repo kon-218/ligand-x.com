@@ -34,13 +34,13 @@
       eyebrow: "Official Ligand-X website",
       h1Parts: ["Ligand-X.", "Integrated.", "Self-hosted.", "Reliable."],
       h1Em: "Ligand-X.",
-      h1: "Molecular discovery on your hardware.",
+      h1: "Computational drug discovery, connected.",
       lede:
-        "Explore compounds, run docking and molecular dynamics, and trace results back to their inputs. Keep the work together in one local project.",
+        "Bring molecular modelling, visual workflows and AI agents into one scientific workspace on your hardware.",
       seo: {
-        title: "Ligand-X | Free molecular docking and MD on your hardware",
+        title: "Ligand-X | Computational drug discovery, connected",
         description:
-          "Free, self-hosted drug discovery: AutoDock Vina docking, OpenMM molecular dynamics, and docking-to-MD workflows in one local project. No cloud account.",
+          "A self-hosted workspace for molecular modelling, docking and dynamics with visual workflows, MCP agents and traceable results.",
         introTail:
           "Ligand-X — also written Ligand X or LigandX — is free to download for Windows and Linux; macOS builds are in preview.",
         sections: [

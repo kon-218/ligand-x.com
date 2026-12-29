@@ -4470,3 +4470,143 @@ img { max-width: 100%; display: block; }
 
 .lx summary {font-weight:500;color:var(--lx-green);cursor:pointer;padding:8px 0}
 .lx details[open] {border-block:1px solid var(--border)}
+
+/* One structure, two scales. Scroll progress changes its frame and camera
+   framing without interpolating or distorting the protein geometry. */
+body:has(.discovery) .topnav {background:#061817;border-color:#25403d;--ink:white;--muted:#c0d3ce;--border:#36534f;--muted-2:#afc9c4}
+body:has(.discovery) .topnav .brand,body:has(.discovery) .topnav .btn {color:#e3f2ee}
+body:has(.discovery) .topnav .btn-secondary {background:none;border-color:#32504c}
+body:has(.discovery) .topnav .mobile-nav {background:#061817}
+body:has(.discovery) .brand svg,.stage-chrome svg {filter:brightness(1.7)}
+.discovery {height:185svh;--reveal:0;--mint:#89e4cf;background:#061817;color:#f2f7f3}
+.stage {height:calc(100svh - 56px);position:sticky;top:56px;overflow:hidden;isolation:isolate}
+.stage-open,.stage-description {position:absolute;top:48%;left:6vw;transform:translateY(-50%);z-index:2}
+.stage-open {opacity:clamp(0,1 - var(--reveal)*2.1,1)}
+.stage-description {width:29%;opacity:clamp(0,var(--reveal)*2 - 1,1)}
+.stage-open[inert],.stage-description[inert] {pointer-events:none}
+.stage .stage-open h1 {font:500 min(6.25vw,10.8svh)/1.005 "IBM Plex Sans",sans-serif;letter-spacing:-.061em;text-wrap:nowrap}
+.stage-description h2 {font-size:clamp(34px,3.6vw,65px)}
+.stage p {color:#c2d4d1;font-size:clamp(17px,1.4vw,23px);max-width:min(38vw,47ch);margin:clamp(20px,3.7vh,48px) 0;line-height:1.52}
+.stage a,.stage button {color:inherit;font-size:15px;font-weight:500;text-decoration:none}
+.stage-actions,.stage-base,.stage-modes,.stage-chrome>div,.evidence-note {display:flex;align-items:center;gap:26px}
+.stage-actions>a {background:#f4bc59;color:#102923;display:flex;gap:18px;align-items:center;padding:15px 19px;border-radius:4px}
+.stage-actions>a:hover {background:#ffd384}
+.stage-actions button,.stage-description a {padding:8px 0;color:var(--mint);border-bottom:1px solid #4d887d}
+.stage-window {position:absolute;inset:12% 5% 14% 40%;max-height:55vw;margin:auto 0}
+.stage-chrome {position:absolute;inset:0;opacity:var(--reveal);background:#0a2220;border:1px solid #47716b;border-radius:8px;overflow:hidden}
+.stage-chrome>div {padding:0 16px;height:52px;gap:8px;border-bottom:1px solid #385753;font-weight:600}
+.stage-chrome>div span {margin-left:auto}
+.stage-chrome>div span,.stage-chrome footer,.stage-base,.stage-base a,.stage-molecule span {font:12px var(--font-mono);color:#a1bdb7}
+.stage-chrome aside {background:#102f2c;position:absolute;inset:52px auto 0 0;width:34%;padding:4%;color:white;z-index:2;border-right:1px solid #385753}
+.stage-chrome h3 {font-size:18px;color:white;margin:0 0 26px}
+.stage-chrome b {font-size:14px;color:var(--mint)}
+.stage-chrome p,.stage-chrome dt,.stage-chrome dd,.stage-chrome li {font-size:14px;line-height:1.4;margin:6px 0;color:#c2d4d1}
+.stage-chrome dl {margin:25px 0}
+.stage-chrome dl>div {display:flex;justify-content:space-between;border-top:1px solid #31504d}
+.stage-chrome ol {padding:0;list-style:none}
+.stage-chrome li {padding:14px 0;border-bottom:1px solid #375752}
+.stage-chrome footer {position:absolute;bottom:16px;right:17px;background:none;padding:0;border:0}
+.stage-molecule {position:absolute;inset:9% 0 13% 34%;transform:translateX(calc((var(--reveal) - 1)*13%)) scale(calc(2.48 - 1.48 * var(--reveal)));pointer-events:none}
+.stage-molecule img,.stage-molecule .hero-viewer-container {position:absolute;inset:0;height:100%;width:100%;object-fit:contain}
+.stage-molecule img {filter:brightness(1.35) saturate(.83)}
+.stage-molecule span {position:absolute;top:10px;right:16px;z-index:3}
+.in-project .stage-molecule .scene-ready {pointer-events:auto}
+.stage .stage-rotate {position:absolute;bottom:9%;right:4%;color:var(--mint);font:13px var(--font-mono);padding:8px;opacity:var(--reveal)}
+.stage-base {position:absolute;bottom:0;left:6%;right:6%;padding:22px 0 26px;justify-content:space-between;border-top:1px solid #ffffff30}
+.stage-base a:hover,.stage-rotate:hover {text-decoration:underline}
+.stage-modes {gap:18px;margin-bottom:32px}
+.stage-modes button {padding:10px 0;color:#adc4c1;border-bottom:2px solid transparent}
+.stage-modes button[aria-pressed=true] {border-color:#f4bc59;color:white}
+.evidence figure {margin:46px 0 0;border-block:1px solid var(--border);padding:26px 0}
+.evidence img {display:block;width:100%;max-width:960px;margin:auto}
+.evidence figcaption {margin-top:26px}
+.evidence a {color:var(--accent-strong);font-weight:500}
+.evidence-note {justify-content:space-between;margin-top:22px}
+@media(max-width:950px){
+ .stage-actions,.stage-modes {gap:14px}
+ .stage-actions a,.stage-actions button,.stage-modes button {font-size:13px}
+ .stage-description {width:33%}
+ .stage-window {right:3%}
+ .stage-chrome aside {padding:2%}
+}
+@media(max-width:760px),(orientation:portrait) {
+ .discovery {height:175svh}
+ .stage-open,.stage-description {top:5%;width:88%;transform:none}
+ .stage .stage-open h1 {font-size:min(11.6vw,7svh);line-height:1.035}
+ .stage p {max-width:42ch;font-size:clamp(15px,2vh,18px);margin:16px 0}
+ .stage-actions {flex-wrap:wrap;gap:10px 16px}
+ .stage-actions>a {padding:11px 12px;gap:6px}
+ .stage-actions button {padding:5px 0}
+ .stage-window {inset:47% 5% 9%;max-height:none}
+ .stage-molecule {transform:translate(calc((var(--reveal) - 1)*26%),calc((var(--reveal) - 1)*-7%)) scale(calc(1.85 - .85 * var(--reveal)))}
+ .stage-base {padding:14px 0;justify-content:center}
+ .stage-base>a {display:none}
+ .stage-base,.stage-base a,.stage-chrome footer,.stage-chrome>div span {font-size:10px}
+ .stage-chrome footer {right:6px;bottom:6px}
+ .stage-chrome>div {height:36px;font-size:13px;padding:0 8px}
+ .stage-chrome aside {top:36px;width:36%}
+ .stage-chrome h3 {font-size:14px;margin-bottom:10px}
+ .stage-chrome p,.stage-chrome dt,.stage-chrome dd,.stage-chrome li,.stage-chrome b {font-size:11px;margin:4px 0}
+ .stage-chrome dl {margin:12px 0}
+ .stage-modes {margin-bottom:14px}
+ .stage-description h2 {font-size:clamp(26px,4svh,38px)}
+ .stage .stage-rotate {font-size:11px}
+ .stage-molecule span {font-size:10px;top:14px}
+ .evidence-note {display:block}
+}
+@media(max-height:695px){
+ .stage {height:640px;top:0}
+ .stage-open,.stage-description {top:4%}
+ .stage-open h1 {font-size:clamp(32px,10vw,45px)!important}
+ .stage p {font-size:14px;margin:10px 0}
+ .stage-window {top:49%}
+}
+@media(max-height:695px) and (min-width:761px){
+ .stage-open,.stage-description {top:45%}
+ .stage-window {top:10%}
+}
+body:has(.discovery) .brand small {color:#a3c6bf;background:none;border-color:#36514e}
+body:has(.discovery) .topnav .mobile-nav a.active {background:#15433e;color:white}
+.stage-molecule {margin:0}
+.stage-molecule .scene-ready {filter:brightness(1.35) saturate(.83)}
+@media(max-width:760px) and (max-height:695px){
+ .discovery {min-height:930px}
+ .stage {height:calc(100svh - 48px);min-height:460px;top:48px}
+ .stage-description h2 {font-size:23px}
+ .stage-description p {font-size:13px}
+ .stage-modes {margin-bottom:6px}
+ .stage-window {top:51%;bottom:8%}
+ .stage-chrome dl {margin-top:4px}
+ .stage-chrome h3 {margin-bottom:4px}
+ .stage-chrome li {padding:6px 0}
+ .stage-chrome footer {font-size:9px}
+ .stage-actions>a,.stage-actions button {font-size:11px}
+ .stage-actions>a {padding:8px}
+ .stage-base {padding:10px 0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .discovery {min-height:750px}
+ .stage {height:calc(100svh - 54px);min-height:294px;top:54px}
+ .stage-open,.stage-description {top:44%;transform:translateY(-50%);width:44%;left:4%}
+ .stage .stage-open h1 {font-size:min(5vw,10svh)!important}
+ .stage-description h2 {font-size:22px}
+ .stage p {font-size:13px}
+ .stage-modes {margin-bottom:6px}
+ .stage-window {inset:4% 2% 14% 49%}
+ .stage-chrome aside {width:40%}
+ .stage-chrome aside dl {display:none}
+ .stage-chrome footer {display:none}
+ .stage-chrome li {padding:5px 0}
+ .stage-base {padding:10px 0}
+ .stage-molecule {transform:translateX(calc((var(--reveal) - 1)*24%)) scale(calc(1.6 - .6 * var(--reveal)))}
+ .stage-actions {gap:8px}
+}
+@media(max-width:520px){
+ .stage-chrome footer {font-size:0}
+ .stage-chrome footer:after {content:"Illustrative view";font-size:10px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .stage-molecule {top:19%}
+ .stage-chrome>div {height:36px}
+ .stage-chrome aside {top:36px}
+}
