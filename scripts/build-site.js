@@ -14,6 +14,8 @@ const { LEGAL_PAGES } = require("../ligand-x-assets/legal.js");
 const { resolveRelease, releaseScript } = require("./release.js");
 
 const RELEASE = resolveRelease();
+const historyEntries = require("./history.js")(RELEASE);
+SITE_COPY.news.seo.sections = historyEntries.map(r => [`v${r.version} · ${r.title}`, r.body]);
 
 const pageFromCopy = (route) => {
   const block = SITE_COPY[route.id];
@@ -490,7 +492,7 @@ const replaceMeta = (template, page) => {
     )
     .replace(
       "</head>",
-      `${seoStyle}\n  ${releaseScript(RELEASE)}\n  <script type="application/ld+json">${structuredData(page)}</script>\n</head>`,
+      `${seoStyle}\n  ${releaseScript(RELEASE)}<script>window.LX_HISTORY=${JSON.stringify(historyEntries).replace(/</g,"\\u003c")}</script>\n  <script type="application/ld+json">${structuredData(page)}</script>\n</head>`,
     )
     .replace('<div id="root"></div>', `<div id="root">${staticContent(page)}\n  </div>`);
 
@@ -533,7 +535,18 @@ const removeDirectory = (directory) => {
 removeDirectory(DIST);
 fs.mkdirSync(DIST, { recursive: true });
 
-const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+// Compile JSX once with the bundled compiler instead of shipping Babel to every visitor.
+const Babel = require("../ligand-x-assets/vendor/babel.min.js");
+const bundle = [];
+const template = fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
+  .replace(/<script src="[^"]*babel.min.js[^"]*"><\/script>/, "")
+  .replace(/<script type="text\/babel" src="\/ligand-x-assets\/([\w-]+\.jsx)[^"]*"><\/script>/g, (_, file) => {
+    const source = fs.readFileSync(path.join(ROOT, "ligand-x-assets", file), "utf8");
+    const { code } = Babel.transform(source, { presets: ["react"], filename: file, comments: false });
+    bundle.push(code);
+    return "";
+  })
+  .replace("</body>", '<script src="/ligand-x-assets/site.js?v=tour01"></script></body>');
 for (const page of pages) {
   const outputDirectory =
     page.path === "/" ? DIST : path.join(DIST, page.path.replace(/^\/|\/$/g, ""));
@@ -542,6 +555,7 @@ for (const page of pages) {
 }
 
 copyDirectory(path.join(ROOT, "ligand-x-assets"), path.join(DIST, "ligand-x-assets"));
+fs.writeFileSync(path.join(DIST, "ligand-x-assets/site.js"), bundle.join("\n"));
 fs.copyFileSync(path.join(ROOT, "robots.txt"), path.join(DIST, "robots.txt"));
 fs.copyFileSync(path.join(ROOT, "CNAME"), path.join(DIST, "CNAME"));
 fs.writeFileSync(path.join(DIST, ".nojekyll"), "");

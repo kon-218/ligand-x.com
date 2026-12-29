@@ -83,3 +83,20 @@ this repo:
    catalogs where appropriate.
 6. **Brand consistency** — keep `Ligand-X` / `Ligand X` / `LigandX` aligned
    (already in JSON-LD `alternateName`).
+
+## Project tour and release journal
+
+The tour in `ligand-x-assets/features.jsx` uses deterministic illustrative
+records. Its compound IDs connect the examples across the page. The home viewer
+uses the bundled Mol* renderer and 4W52 structure. The WebP fallback is a
+transparent capture of that same viewer.
+
+The static build compiles JSX with the existing vendored Babel package.
+Keep script order in index.html and avoid duplicate top-level declarations.
+Use `npm run dev` or serve dist after a build.
+
+`npm run build` in GitHub Actions refreshes the stable launcher history.
+For an explicit local update run `node scripts/history.js --refresh`.
+The checked-in release dates keep local builds offline. Add curated titles and
+summaries to scripts/history.js after verifying the public release notes.
+Unrecognised stable releases link directly to the official notes.

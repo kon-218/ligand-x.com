@@ -72,9 +72,7 @@ const TopNav = ({ page, onNav, theme, onThemeToggle, version = (currentRelease()
         >
           <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={14} />
         </button>
-        <button className="btn btn-ghost btn-sm" title="Search">
-          <Icon name="search" size={14} />
-        </button>
+
         <button
           className="btn btn-secondary btn-sm"
           onClick={() => window.open('https://github.com/kon-218/ligand-x-launcher', '_blank')}
@@ -155,7 +153,7 @@ const Footer = () => (
             <li><a href="/pro/" onClick={(event) => window.__nav('pro', event)}>Pro</a></li>
             <li><a href="/download/" onClick={(event) => window.__nav('download', event)}>Download</a></li>
             <li><a href="/contact/" onClick={(event) => window.__nav('contact', event)}>Request license</a></li>
-            <li><a href="https://github.com/kon-218/ligand-x-launcher/releases" target="_blank">Changelog</a></li>
+            <li><a href="/whats-new/" onClick={(event) => window.__nav("news", event)}>What’s new</a></li>
           </ul>
         </div>
         <div>
@@ -273,7 +271,8 @@ const App = () => {
       } else {
         syncDocumentSeo(next);
       }
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+      else window.scrollTo({ top: 0, behavior: 'instant' });
     };
     window.addEventListener('popstate', onPopState);
     const legacyPage = (window.location.hash || "").replace("#", "");
@@ -297,6 +296,7 @@ const App = () => {
 
   let PageComp;
   switch (page) {
+    case "news": PageComp = <ReleaseHistory />; break;
     case "features":  PageComp = <FeaturesPage />; break;
     case "pro":       PageComp = <ProPage />; break;
     case "docs":      PageComp = <DocsPage key={docsPathKey} />; break;

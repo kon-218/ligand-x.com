@@ -15,6 +15,7 @@ const mimeTypes = {
   ".jsx": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".pdb": "text/plain; charset=utf-8",
+  ".webp": "image/webp",
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
@@ -125,7 +126,7 @@ const server = http.createServer((request, response) => {
   response.end(request.method === "HEAD" ? undefined : body);
 });
 
-const watchedFiles = ["index.html", "robots.txt", "CNAME", "scripts/build-site.js"];
+const watchedFiles = ["index.html", "robots.txt", "CNAME", "scripts/build-site.js", "scripts/history.js", "scripts/releases.json"];
 for (const relativeFile of watchedFiles) {
   fs.watch(path.join(ROOT, relativeFile), scheduleBuild);
 }

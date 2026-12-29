@@ -20,10 +20,10 @@ const PRO_MODULE_METHOD = {
   // What actually runs, in the buyer's vocabulary. Engine names come from
   // module.tools; this is the one sentence a reviewer wants that a tool pill
   // cannot carry — which method, and what it is honest about.
-  admet: "Property and liability models over your library. Predictions are cached per project so a rescreen is free.",
-  boltz2: "The published Boltz-2 model, run on your own GPU. Nothing about the target or the series leaves the machine.",
-  "free-energy": "Alchemical ABFE with Boresch restraints and RBFE networks planned by LOMAP. MBAR overlap diagnostics ship with every run, so you can see when a leg is undersampled instead of trusting the number.",
-  qc: "ORCA under a guided setup. You choose the method and basis; the workbench handles submission, queueing, and parsing.",
+  admet: "Property and liability models over your library. Review model context alongside the predictions.",
+  boltz2: "The published Boltz-2 model, run on your own GPU. Remote alignment is optional and requires permission.",
+  "free-energy": "Alchemical ABFE with Boresch restraints and RBFE networks planned by LOMAP. Review overlap diagnostics where available.",
+  qc: "Use your licensed ORCA installation with guided setup. You choose the method and basis; the workbench handles submission, queueing, and parsing.",
   reinvent: "REINVENT campaigns under multi-objective scoring, with generated molecules landing back in the project library ready to dock.",
 };
 
@@ -44,7 +44,7 @@ const DOORS = [
     id: "evaluating",
     kicker: "Deciding whether this fits",
     title: "Start on the free core",
-    body: "Preparation, pocket finding, docking, and molecular dynamics need no license, no account, and no license file. Install it and run a target you already know before you talk to anyone.",
+    body: "Preparation, pocket finding, docking, and molecular dynamics require a local login but no license file. Install it and run a target you already know before you talk to anyone.",
     cta: null, // uses CTA.download
     nav: "download",
   },
@@ -221,7 +221,7 @@ const ProPage = () => {
         <div className="container-wide">
           <div className="px-section-head">
             <div className="eyebrow"><span className="dot" />Module coverage</div>
-            <h2>Every module, and which edition unlocks it.</h2>
+            <h2>Compare tools by edition.</h2>
             <p>
               The free core is a complete structure-based workflow on its own — it is not a trial.
               Pro modules extend it where the science needs more than a docking score.
@@ -273,8 +273,8 @@ const ProPage = () => {
       <section className="px-section px-methods">
         <div className="container-wide">
           <div className="px-section-head">
-            <div className="eyebrow"><span className="dot" />What runs, and how honest it is</div>
-            <h2>We do not publish accuracy numbers. Here is what we tell you instead.</h2>
+            <div className="eyebrow"><span className="dot" />Methods & dependencies</div>
+            <h2>The engines behind Pro.</h2>
             <p>
               Every Pro module is a published method with a named engine behind it, not an in-house
               black box. You can read what it runs, see the diagnostics it emits, and check it

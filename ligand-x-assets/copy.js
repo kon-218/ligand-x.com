@@ -21,7 +21,7 @@
   };
 
   const CLAIMS = {
-    selfHosted: "Every structure, job, and result stays on hardware you control.",
+    selfHosted: "Store projects and results on hardware you control.",
     freeCore:
       "Preparation, pocket finding, docking, and molecular dynamics are free and always will be.",
     academic: "Academic licenses include every Pro module, free.",
@@ -34,9 +34,9 @@
       eyebrow: "Official Ligand-X website",
       h1Parts: ["Ligand-X.", "Integrated.", "Self-hosted.", "Reliable."],
       h1Em: "Ligand-X.",
-      h1: "Ligand-X. Integrated. Self-hosted. Reliable.",
+      h1: "Molecular discovery on your hardware.",
       lede:
-        "A free desktop app for computational drug discovery. Dock, simulate, and keep your structures and results on your own hardware.",
+        "Explore compounds, run docking and molecular dynamics, and trace results back to their inputs. Keep the work together in one local project.",
       seo: {
         title: "Ligand-X | Free molecular docking and MD on your hardware",
         description:
@@ -50,7 +50,7 @@
           ],
           [
             "Private by design",
-            "Ligand-X is self-hosted. Structures, compounds, calculations, and results remain on your own workstation or compute infrastructure.",
+            "Ligand-X is self-hosted. You control local project storage. Remote alignment and external assistants may send data to other services.",
           ],
           [
             "Free core, optional Pro modules",
@@ -60,18 +60,29 @@
       },
     },
 
+    news: {
+      eyebrow: "Release history",
+      h1: "What’s new in Ligand-X",
+      lede: "Follow the workbench from the first public launcher to the latest release.",
+      seo: {title:"What’s new in Ligand-X — Release history",description:"Explore Ligand-X milestones, new capabilities and official launcher releases.",sections:[]}
+    },
     features: {
       eyebrow: "Capabilities",
       h1Parts: ["The pipeline you were going to", "build "],
       h1Em: "eventually",
-      h1: "The pipeline you were going to build eventually.",
+      h1: "Inside the workbench",
       lede:
-        "One project, not another messy folder. Preparation, screening, simulation, and design in one place — and everything it takes to get from a raw PDB to a finished trajectory is free.",
+        "Follow a compound from the library to a stored result. Explore campaign rounds, build visual workflows and decide what an AI assistant can run.",
       seo: {
         title: "Features — Ligand-X docking, MD, and discovery modules",
         description:
-          "Free protein prep, pocket finding, AutoDock Vina docking, and OpenMM MD, plus licensed ADMET, quantum chemistry, free energy, and generative design.",
+          "Explore Ligand-X Library Campaigns, the workflow canvas, MCP agent budgets and result lineage, with AutoDock Vina and OpenMM on your hardware.",
         sections: [
+          [
+            "Library campaigns and chemical space",
+            "Explore the project map, inspect compound families and follow a campaign across rounds."
+          ],
+          ["Workflow history and lineage", "Review frozen workflow plans, recorded settings, upstream citations and direct uses of an output within the project."],
           [
             "Prepare structures and binding sites",
             "Fetch or import protein structures, inspect chains, ligands, waters, ions, and metals, repair and clean the structure, align series, and detect candidate binding pockets before any calculation runs.",
@@ -82,7 +93,7 @@
           ],
           [
             "Let your AI assistant run the pipeline",
-            "Connect Claude Code, Codex, or Cursor to Ligand-X over MCP and let your assistant import structures, prepare inputs, and draft docking or MD plans. Plans wait for your approval — unless they fit inside a budget envelope you approved in advance, which lets the agent run without further sign-off as long as it stays under its hard limits on jobs and worker time. Anything unapproved and outside the envelope stays pending and is never submitted on its own.",
+            "Connect Claude Code, Codex, or Cursor to Ligand-X over MCP and let your assistant import structures, prepare inputs, and draft docking or MD plans. Approve individual plans or grant a scoped budget. Worker time is counted at completion, so a time limit can block new work while existing jobs finish.",
           ],
           [
             "Extend with licensed modules",
@@ -120,9 +131,9 @@
 
     pro: {
       eyebrow: "Editions & licensing",
-      h1: "Which edition of Ligand-X do you need?",
+      h1: "Choose your edition.",
       lede:
-        "The workbench is free forever. Academic licenses unlock every Pro module at no cost. Commercial Pro licenses cover the modules in your agreement.",
+        "The free core includes Library Campaigns, the workflow canvas, results history and MCP access. Academic licenses unlock every Pro module at no cost. Commercial Pro licenses cover the modules in your agreement.",
       seo: {
         title: "Ligand-X Editions: Free, Academic, and Pro Licensing",
         description:
@@ -130,7 +141,7 @@
         sections: [
           [
             "Free — the core workbench",
-            "Structure preparation, pocket finding, molecular docking, molecular dynamics, MSA, the molecule library, the visual workflow canvas, and alignment tools are free with no license file and no account.",
+            "Structure preparation, pocket finding, molecular docking, molecular dynamics, MSA, the molecule library, the visual workflow canvas, and alignment tools are free with no license file.",
           ],
           [
             "Academic — every module, no cost",
@@ -227,7 +238,7 @@
         eyebrow: "Molecular docking",
         h1: "Molecular docking with AutoDock Vina, free on your hardware.",
         lede:
-          "Prepare receptors, find pockets, dock single ligands or libraries, and inspect ranked poses in one self-hosted workbench — no account, no cloud upload.",
+          "Prepare receptors, find pockets, dock single ligands or libraries, and inspect ranked poses in one self-hosted workbench — local login, no cloud upload.",
         seo: {
           title: "Free Molecular Docking with AutoDock Vina — Ligand-X",
           description:
@@ -340,7 +351,7 @@
         faqs: [
           {
             q: "Is the docking → MD path free?",
-            a: "Yes. The structure-based loop from preparation through docking into MD is free with no license file and no account.",
+            a: "Yes. The structure-based loop from preparation through docking into MD is free with no license file.",
           },
           {
             q: "How is this different from a docking-only GUI?",

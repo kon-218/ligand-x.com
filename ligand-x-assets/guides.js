@@ -347,9 +347,9 @@
     path: "/docs/guides/ai-assistant/",
     eyebrow: "Guide · Automation",
     time: "8 min",
-    desc: "Connect Claude Code, Claude Desktop, Codex, or Cursor to a local Ligand-X workspace from the Agents page in the browser, with every calculation approved by you in Ligand-X.",
+    desc: "Connect Claude Code, Claude Desktop, Codex, or Cursor to a local Ligand-X workspace from the Agents page in the browser, with individual approvals or scoped budgets in Ligand-X.",
     seoDescription:
-      "Connect Claude Code, Codex, or Cursor to a local Ligand-X workspace over MCP; every calculation approved by you in the app. Free self-hosted guide.",
+      "Connect Claude Code, Codex, or Cursor to a local Ligand-X workspace over MCP; choose individual approvals or a scoped budget. Free self-hosted guide.",
     isPro: false,
     prereqs: [
       "Ligand-X running (services started from the launcher)",
@@ -372,10 +372,14 @@
       },
       {
         title: "Plan from the assistant",
-        body: "Ask the assistant to call ligandx_capabilities and ligandx_list_templates. It can draft a plan from a pinned template (for example docking-from-pdb-smiles or docking-pose-to-md), from a single operation, or as a multi-step workflow plan such as docking then MD. Plans are immutable and wait for your approval; the assistant cannot invent job types outside the catalog.",
+        body: "Ask the assistant to call ligandx_capabilities and ligandx_list_templates. It can draft a plan from a pinned template (for example docking-from-pdb-smiles or docking-pose-to-md), from a single operation, or as a multi-step workflow plan such as docking then MD. Individual plans are immutable and require approval unless covered by a budget; the assistant cannot invent job types outside the catalog.",
       },
       {
-        title: "Approve in Ligand-X, then run",
+        title: "Choose how to approve work",
+        body: "For repeated work, enable budget permissions and approve a budget in Agents. Limit its project, operations, inputs, job counts, concurrency, expiry and worker time by queue. You can require checkpoints. Worker seconds accrue when a job finishes. A time limit blocks subsequent admissions without ending a running job or automatically cancelling reserved workflow steps.",
+      },
+      {
+        title: "For individual approvals, review and run",
         body: "Review the plan under Pending Approvals in Agents and approve it. If the connection may submit jobs, the assistant can then run that exact plan (ligandx_execute_job_plan or ligandx_execute_workflow_plan) and follow progress with ligandx_get_job or ligandx_get_workflow_run. Jobs started by an assistant are labelled in the job list.",
       },
       {
@@ -385,7 +389,7 @@
     ],
     outputs: [
       "A browser-managed connection with the permissions you chose",
-      "Immutable template, operation and workflow plans awaiting your approval",
+      "Immutable template, operation and workflow plans with an approval record",
       "Approved jobs and workflow runs started by the assistant, labelled in the job list",
     ],
     tips: [

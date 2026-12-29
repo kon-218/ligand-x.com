@@ -15,6 +15,7 @@
     { id: "features", label: "Features", path: "/features/", primary: true },
     { id: "docs", label: "Docs", path: "/docs/", primary: true },
     { id: "pro", label: "Editions", path: "/pro/", primary: true },
+    { id: "news", label: "What’s new", path: "/whats-new/", primary: true },
     { id: "download", label: "Download", path: "/download/", primary: true },
     { id: "contact", label: "Request license", path: "/contact/", primary: false },
     // primary:false deliberately keeps legal out of the header and mobile menu;
