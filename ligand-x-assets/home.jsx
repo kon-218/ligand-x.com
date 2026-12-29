@@ -71,7 +71,58 @@ function DiscoveryStage() {
   const [mode, choose] = React.useState(0);
   const [interactive, enable] = React.useState(false);
   const item = workModes[mode];
-  return <div className="discovery">
+  const root = React.useRef(null);
+  React.useLayoutEffect(() => {
+    const el = root.current;
+    const opening = el.querySelector('.stage-cover');
+    const destination = el.querySelector('.stage-molecule');
+    const preview = el.querySelector('.project-preview');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    function update() {
+      frame = 0;
+      if (motion.matches) {
+        el.removeAttribute('data-moving');
+        el.style.removeProperty('--arrive');
+        return;
+      }
+      // Both sections scroll naturally. Move only the Mol* still relative
+      // to its original slot, finishing before the viewer becomes interactive.
+      const a = opening.getBoundingClientRect();
+      const b = destination.getBoundingClientRect();
+      const top = el.getBoundingClientRect().top;
+      const distance = preview.getBoundingClientRect().top - top;
+      const start = Math.max(0, a.top - top + a.height * .42 - innerHeight * .51);
+      const t = Math.min(1, Math.max(0, (56 - top - start) / Math.max(1, distance - start - 35)));
+      const progress = t * t * (2 - t);
+      const x = (b.left + b.width / 2 - a.left - a.width / 2) * progress;
+      const y = (b.top + b.height / 2 - a.top - a.height / 2) * progress;
+      // Match object-fit:contain at both ends even on a tall phone.
+      const aspect = 1210 / 1038;
+      const fittedWidth = rect => Math.min(rect.width, rect.height * aspect);
+      const scale = 1 + progress * (fittedWidth(b) / fittedWidth(a) - 1);
+      el.style.setProperty('--flight', 'translate3d('+x+'px,'+y+'px,0) scale('+scale+')');
+      el.style.setProperty('--arrive', t);
+      el.dataset.moving = t < 1 ? 'true' : 'false';
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const observer = new ResizeObserver(schedule);
+    [opening, destination, preview].forEach(node => observer.observe(node));
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    motion.addEventListener('change',schedule);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll',schedule);
+      window.removeEventListener('resize',schedule);
+      motion.removeEventListener('change',schedule);
+    };
+  },[]);
+  return <div className="discovery" ref={root}>
     <section className="stage stage-intro">
       <div className="stage-open">
         <h1>Computational<br/>drug discovery,<br/>connected.</h1>
@@ -81,7 +132,7 @@ function DiscoveryStage() {
           <a href="#workspace">Explore the workspace ↓</a>
         </div>
       </div>
-      <img className="stage-cover" src="/ligand-x-assets/molstar/4w52.webp" alt="Mol* rendering of T4 lysozyme L99A, PDB 4W52"/>
+      <div className="stage-cover"><img src="/ligand-x-assets/molstar/4w52.webp" alt="Mol* rendering of T4 lysozyme L99A, PDB 4W52"/></div>
       <div className="stage-base">
         <a href="/features/">Explore all features ↗</a>
         <span>Mol*　 /　 <a href="https://www.rcsb.org/structure/4W52">PDB 4W52</a>　 /　 T4 lysozyme L99A</span>
