@@ -2,7 +2,7 @@
 // modules.js — SINGLE SOURCE OF TRUTH for Ligand-X capabilities
 // ============================================================
 //
-// Mirrors ligand-x/lib/licensing/module_registry.py. That file is the product's
+// Mirrors ligand-x/lib/entitlements/module_registry.py. That file is the product's
 // canonical registry; this is its marketing-facing projection. When a module is
 // added, renamed, or changes edition/maturity there, update it here too.
 //
@@ -265,7 +265,7 @@
         "Mapping previews and MBAR overlap analysis",
         "Runs on the dedicated long-GPU worker queue",
       ],
-      tools: ["OpenFE", "OpenMM", "LOMAP", "MBAR"],
+      tools: ["OpenFE", "OpenMM", "Kartograf", "LOMAP", "MBAR"],
       io: "Target + ligand series → ΔG / ΔΔG with overlap diagnostics",
       apiPrefixes: ["/api/abfe", "/api/rbfe"],
       guide: "abfe",
