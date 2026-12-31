@@ -22,7 +22,7 @@ const PRO_MODULE_METHOD = {
   // cannot carry — which method, and what it is honest about.
   admet: "Property and liability models over your library. Predictions are cached per project so a rescreen is free.",
   boltz2: "The published Boltz-2 model, run on your own GPU. Nothing about the target or the series leaves the machine.",
-  "free-energy": "Alchemical ABFE with Boresch restraints and RBFE networks planned by LOMAP. MBAR overlap diagnostics ship with every run, so you can see when a leg is undersampled instead of trusting the number.",
+  "free-energy": "Alchemical ABFE with Boresch restraints and RBFE networks over a ligand series. MBAR overlap diagnostics ship with every run, so you can see when a leg is undersampled instead of trusting the number.",
   qc: "ORCA under a guided setup. You choose the method and basis; the workbench handles submission, queueing, and parsing.",
   reinvent: "REINVENT campaigns under multi-objective scoring, with generated molecules landing back in the project library ready to dock.",
 };

@@ -25,32 +25,32 @@
       },
       {
         title: "Import your protein",
-        body: "In the project sidebar, click Proteins → Import. Paste a PDB accession code to fetch directly from the RCSB, or upload a local .pdb or .cif file. Ligand-X parses the structure and lists all detected components (chains, waters, ions, metals, co-crystallised ligands).",
+        body: "Open the Input tool. Enter a PDB ID to fetch the structure from the RCSB, or upload a local .pdb or .cif file.",
       },
       {
-        title: "Review detected components",
-        body: "The component panel shows every non-protein entity. Check which waters, ions, and co-ligands you want to keep or remove. Hover any component to highlight it in the Mol* viewer.",
+        title: "Choose which components to keep",
+        body: "Open Protein Cleaning and go to Options. Components to keep lists the non-protein components found in the file. Tick the ones you need, such as an active-site metal or a cofactor, and give a reason (and a formal charge when one is required). Anything not ticked is removed.",
       },
       {
         title: "Configure cleaning options",
-        body: "Click Clean protein to open the job form. Toggle the options you need: Remove waters, Remove ions, Add missing hydrogens, Fix missing residues (PDBFixer), Remove original ligands. You can keep co-crystallised metals when they are part of the active site.",
+        body: "Set Keep water, Build missing internal loops, Build terminal tails, and the pH. Missing atoms and hydrogens are always added. Hydrogens already in the file are kept unless you turn on Reassign existing hydrogens at this pH.",
       },
       {
         title: "Submit the job",
-        body: "Click Run cleaning. The job is dispatched to the FastAPI gateway and processed by the protein-prep worker. A progress banner appears in the top bar; the job is also listed under Jobs in the sidebar.",
+        body: "On the Execute step, click Run protein cleaning. Progress is shown in the tool while the job runs.",
       },
       {
         title: "Review and use the output",
-        body: "When the job completes, the cleaned structure appears in the Mol* viewer. Check the summary panel for a diff of removed/added atoms. Click Download to save cleaned.pdb, or click Find pockets to proceed directly to pocket detection.",
+        body: "The Results step lists each output file. Click View to open one in the Mol* viewer, or Download to save it. Open Pocket Finder or Molecular Docking to continue with the prepared structure.",
       },
     ],
     outputs: [
-      "cleaned.pdb — hydrogens added, unwanted components stripped",
+      "A prepared structure — hydrogens added, unwanted components removed",
       "Job record with input/output metadata in the project",
     ],
     tips: [
-      "If residues are missing from a loop, enable Fix missing residues before docking — gaps cause steric clashes.",
-      "Keep crystallographic waters in the binding site if they mediate key contacts; disable Remove waters selectively per-residue.",
+      "If residues are missing from a loop, keep Build missing internal loops on before docking — gaps cause steric clashes.",
+      "Turn on Keep water if crystallographic waters in the binding site mediate key contacts.",
     ],
     sections: [
       { id: "prereqs",    title: "Prerequisites" },
@@ -76,31 +76,31 @@
     steps: [
       {
         title: "Add a ligand to the molecule library",
-        body: "Go to Molecules → Import. Paste a SMILES string (e.g. CC1=CC=CC=C1) or upload an SDF file. For a new structure, click Edit in Ketcher to draw the molecule from scratch. Ligand-X generates a 3D conformer automatically using RDKit.",
+        body: "Use the Input tool to paste a SMILES string (e.g. CC1=CC=CC=C1) or upload an SDF file, or draw the molecule in the Editor. Ligand-X generates a 3D conformer automatically using RDKit.",
       },
       {
-        title: "Run pocket finding (or define a custom box)",
-        body: "From your cleaned protein, click Find pockets. The pocket finder (fpocket) ranks candidate binding sites by druggability score and marks each with a transparent surface in the viewer. Select the pocket you want to target, or click Manual box to drag a custom search volume directly in the viewer.",
+        title: "Run pocket finding (optional)",
+        body: "Open Pocket Finder, choose a detector (fpocket, P2Rank, or DeepPocket), and start the search. Review the ranked candidate sites in the viewer and pick the one you want to target.",
       },
       {
-        title: "Open the docking job form",
-        body: "With a pocket selected, click Dock. The form pre-fills the receptor path, search box coordinates, and box size from the pocket. Verify they look correct in the preview panel.",
+        title: "Open Molecular Docking",
+        body: "The tool has five steps: Selection, Parameters, Grid Box, Execute, and Results. Choose the protein and one or more ligands on the first step.",
       },
       {
-        title: "Select ligands and configure Vina",
-        body: "Choose one or more ligands from your molecule library for this run. Under Vina parameters, set exhaustiveness (default 8), max poses (default 9), and energy range. Higher exhaustiveness is slower but finds more diverse poses.",
+        title: "Set the parameters and the search box",
+        body: "On Parameters, choose the scoring function, exhaustiveness, and number of poses. The form opens on the current defaults; higher exhaustiveness is more thorough but slower. On Grid Box, check that the box covers the binding site.",
       },
       {
         title: "Submit the docking job",
-        body: "Click Run docking. Each ligand is prepared with Meeko (adds charges, sets rotatable bonds) and docked independently. Job progress streams to the jobs panel.",
+        body: "On Execute, start the run. With several ligands selected it runs as a batch. Each ligand is prepared and docked independently, and progress streams to the app.",
       },
       {
         title: "Review poses and interactions",
-        body: "When complete, click Results. Poses are ranked by Vina affinity score (kcal/mol). Click any pose to load it in the Mol* viewer. The interactions panel lists predicted hydrogen bonds, hydrophobics, and pi contacts. Use the pose switcher to compare conformations.",
+        body: "Open the Results step. Poses are ranked by Vina affinity score (kcal/mol). Click any pose to load it in the Mol* viewer. The interactions panel lists predicted hydrogen bonds, hydrophobics, and pi contacts. Use the pose switcher to compare conformations.",
       },
       {
         title: "Export and continue",
-        body: "Download a pose as .sdf for external analysis, or click Send to MD to use this docked complex as the starting structure for a molecular dynamics simulation.",
+        body: "Download a pose as .sdf for external analysis, or use the docked complex as the starting structure in MD Optimization.",
       },
     ],
     outputs: [
@@ -110,7 +110,7 @@
     ],
     tips: [
       "If scores are all worse than −5 kcal/mol, the search box may be misplaced — try increasing box size or running pocket finding again.",
-      "For fragment screening, set exhaustiveness to 4 to increase throughput; for lead optimisation, use 16+.",
+      "Lower exhaustiveness raises throughput but searches less thoroughly. Compare settings on a ligand whose pose you know before screening a library.",
     ],
     sections: [
       { id: "prereqs",    title: "Prerequisites" },
@@ -136,38 +136,37 @@
     steps: [
       {
         title: "Select the system to simulate",
-        body: "From your project, open the docked complex you want to simulate (or just the cleaned receptor for apo-protein MD). Click Start MD to open the simulation form.",
+        body: "Open MD Optimization and choose the protein and ligand on the Selection step.",
       },
       {
         title: "Choose a force field and water model",
-        body: "Select a force field for the protein (AMBER ff14SB is the default). For the ligand, GAFF2 parameters are generated automatically via OpenFF. Choose a water model (TIP3P default) and set the solvent box padding (1.2 nm recommended).",
+        body: "The protein uses the Amber14 force field. Choose the ligand force field (OpenFF, GAFF, or GAFF2), the charge method, the water model, the box shape, and the solvent padding. The form opens on the current defaults.",
       },
       {
         title: "Set simulation parameters",
-        body: "Configure: total simulation time (ns), timestep (2 fs default), temperature (310 K default), pressure coupling (NPT for production). For a first run, 10–50 ns is a reasonable target; you can extend or restart from a checkpoint later.",
+        body: "Pick a Simulation Length. Short runs equilibration only, with no production; Medium and Long add production time; Custom lets you set each stage. Then check the temperature, pressure, and ionic strength.",
       },
       {
         title: "Submit and monitor",
-        body: "Click Run MD. The system is built (solvation, ionisation, force field assignment), then minimised, equilibrated in NVT then NPT, and finally run in production. A live chart shows energy, RMSD, and temperature as they update via WebSocket. Each phase checkpoint is saved so you can resume if the job is interrupted.",
+        body: "Click Run MD. The system is built (solvation, ionisation, force field assignment), then minimised, equilibrated in NVT then NPT, and finally run in production if you asked for it. Progress updates live. Turn on Preview Before Equilibration to pause after minimisation, review the structure, and then resume.",
       },
       {
         title: "Review the trajectory",
-        body: "When production is complete, click View trajectory. The trajectory player streams frames into the Mol* viewer. Use the timeline scrubber to jump to any frame. The analytics panel shows RMSD, RMSF, radius of gyration, and ligand contact plots.",
+        body: "Open the Results step to play the trajectory in the Mol* viewer and to see the RMSD, RMSF, radius of gyration, and protein–ligand interaction plots.",
       },
       {
         title: "Download outputs",
-        body: "Download the trajectory (.dcd), final frame (.pdb), and energy CSV. These can be used directly with MDAnalysis, VMD, or as input for ABFE/RBFE calculations.",
+        body: "Download the trajectory (.dcd) and its structure (.pdb) to use with MDAnalysis or VMD.",
       },
     ],
     outputs: [
-      "trajectory.dcd — full production trajectory",
-      "final_frame.pdb — last snapshot",
-      "energy.csv — potential/kinetic/total energy over time",
-      "RMSD and RMSF plots",
+      "Trajectory (.dcd) and structure (.pdb) files",
+      "RMSD, RMSF, and radius of gyration plots",
+      "Equilibration diagnostics",
     ],
     tips: [
       "Check the RMSD plot for the first 5–10 ns — if the protein is still drifting, allow longer equilibration before interpreting results.",
-      "Use the checkpoint resume feature if a long simulation is interrupted; you do not need to restart from the beginning.",
+      "A simulation that is interrupted starts again from the beginning when you rerun it. Resume applies only to a run you paused for review.",
     ],
     sections: [
       { id: "prereqs",    title: "Prerequisites" },
@@ -192,38 +191,37 @@
     steps: [
       {
         title: "Select the ligand and complex",
-        body: "From your project, select the docked pose you want to calculate ΔG for. Click Calculate ABFE to open the job form. The receptor and ligand structures are pre-filled from your project.",
+        body: "Open ABFE Calculation and choose the protein and the docked ligand on the Selection step.",
       },
       {
         title: "Review the binding pose",
-        body: "The form shows the ligand in the binding site. Inspect the pose in the Mol* viewer. If the pose looks unreasonable, go back and select a better-ranked docking pose first.",
+        body: "Inspect the ligand in the binding site in the Mol* viewer. If the pose looks unreasonable, go back and select a better-ranked docking pose first.",
       },
       {
         title: "Configure the ABFE protocol",
-        body: "Set the number of lambda windows (12 for a fast estimate, 20 for production), equilibration time per window, and production time per window. Boresch restraints are applied automatically to the ligand to maintain its orientation during decoupling. The default protocol is a good starting point.",
+        body: "Pick a preset. The shortest one is exploratory only, the middle one is for screening, and the longest one applies preregistered quality criteria. Boresch restraints are applied automatically to hold the ligand's orientation during decoupling.",
       },
       {
         title: "Submit the calculation",
-        body: "Click Run ABFE. Ligand-X dispatches one Celery worker per lambda window. The jobs panel shows all windows with individual progress bars. Total wall-clock time depends on GPU availability and the number of windows.",
+        body: "Click Run ABFE. The whole calculation runs as one job on the long GPU queue. Wall-clock time depends on your GPU, the preset, and the number of repeats.",
       },
       {
-        title: "Monitor convergence",
-        body: "As windows complete, the free-energy estimate and its uncertainty update in real time. Watch for the ΔG error bar to shrink below 0.5 kcal/mol — if it stays high, extend the production time per window.",
+        title: "Check convergence",
+        body: "When the job finishes, open the Convergence and Overlap Matrices tabs. If the uncertainty is high or neighbouring windows overlap poorly, run again with a longer preset.",
       },
       {
         title: "Review the result",
-        body: "The results page reports ΔG (kcal/mol) with uncertainty, computed via MBAR across all lambda windows. A per-window overlap matrix plot helps diagnose insufficient sampling. The corresponding Kd estimate is shown alongside.",
+        body: "The results page reports ΔG (kcal/mol) with uncertainty, computed via MBAR across all lambda windows. The overlap matrices help diagnose insufficient sampling.",
       },
     ],
     outputs: [
       "ΔG (kcal/mol) with MBAR uncertainty estimate",
-      "Corresponding Kd estimate",
-      "Per-window overlap matrix",
-      "Per-window trajectory files",
+      "Overlap matrices and convergence plots",
+      "Output files",
     ],
     tips: [
-      "Run a short test with 8 windows and 1 ns/window to verify the setup is correct before committing to a full production run.",
-      "If the overlap matrix shows poor overlap between adjacent windows, increase the number of lambda windows.",
+      "Run the shortest preset first to check the setup before committing to a full run. Do not report its number.",
+      "Poor overlap between adjacent windows means the estimate is not reliable, whatever its error bar says.",
     ],
     sections: [
       { id: "prereqs",    title: "Prerequisites" },
@@ -238,7 +236,7 @@
     path: "/docs/guides/rbfe/",
     eyebrow: "Guide · Pro · Free energy",
     time: "30 min setup",
-    desc: "Calculate relative ΔΔG values across a series of congeneric ligands using a perturbation network generated by LOMAP.",
+    desc: "Calculate relative ΔΔG values across a series of congeneric ligands connected by a perturbation network.",
     isPro: true,
     prereqs: [
       "Two or more docked ligands sharing a common scaffold",
@@ -248,19 +246,19 @@
     steps: [
       {
         title: "Select your ligand series",
-        body: "From the molecule library, select two or more ligands with a common scaffold. Click Calculate RBFE. Ligand-X builds a perturbation network automatically using LOMAP, which scores pairs by structural similarity and plans the most efficient set of edges.",
+        body: "Open RBFE Calculation and select two or more ligands with a common scaffold, then choose the reference binding pose.",
       },
       {
-        title: "Review the perturbation network",
-        body: "The network viewer shows ligands as nodes and planned perturbations as edges, colour-coded by LOMAP score. High-score edges (green) will give reliable ΔΔG estimates. You can add or remove edges manually before submitting.",
+        title: "Set the atom mapper and network",
+        body: "Choose how atoms are matched between ligands (Kartograf or LOMAP) and how ligands are connected: a minimal spanning tree, a radial network around one reference ligand, all pairs, or a custom list of edges you choose.",
       },
       {
         title: "Configure the RBFE protocol",
-        body: "Set lambda windows per edge, equilibration time, and production time. The soft-core potentials used for non-bonded interactions are pre-configured with proven defaults. For each edge, Ligand-X runs both a complex leg (protein-bound) and a solvent leg (free ligand) to compute ΔΔG.",
+        body: "Pick a simulation preset, or set the lambda windows, equilibration length, production length, and number of repeats yourself. For each edge, Ligand-X runs both a complex leg (protein-bound) and a solvent leg (free ligand) to compute ΔΔG.",
       },
       {
         title: "Submit the calculation",
-        body: "Click Run RBFE. Each edge dispatches multiple independent lambda-window jobs. The total number of workers scales with the number of edges and windows. Monitor progress in the jobs panel.",
+        body: "Click Run RBFE. The network runs as one job on the long GPU queue, and run time grows with the number of edges, windows, and repeats.",
       },
       {
         title: "Review results and cycle closure",
@@ -271,11 +269,11 @@
       "ΔΔG (kcal/mol) per perturbation edge",
       "Relative ligand ranking",
       "Cycle-closure error for closed network loops",
-      "Per-edge trajectory files",
+      "Per-leg free energies for each edge",
     ],
     tips: [
       "Include at least one closed cycle in the network to get cycle-closure error as a convergence check.",
-      "If a LOMAP score is below 0.3, consider excluding that edge — poor-overlap perturbations have high variance.",
+      "A minimal spanning tree has no closed cycle. Use a network with redundant edges when you want the cycle-closure check.",
     ],
     sections: [
       { id: "prereqs",    title: "Prerequisites" },
@@ -295,20 +293,20 @@
     prereqs: [
       "A ligand in your molecule library (SMILES or 3D SDF)",
       "Access to the private Pro module image",
-      "ORCA installed at the path configured in .env.production (for DFT calculations)",
+      "ORCA installed at the path configured in .env.production",
     ],
     steps: [
       {
         title: "Select a molecule",
-        body: "From the molecule library, click a ligand and then click Calculate QC. The molecule's current 3D conformer is used as the starting geometry. If only a SMILES is stored, Ligand-X generates a 3D conformer first.",
+        body: "Open Quantum Chemistry and choose a molecule. Its 3D geometry is the starting point.",
       },
       {
         title: "Choose the calculation type",
-        body: "Select one of: Geometry optimisation (find the minimum-energy structure), Single point energy (energy at the current geometry), Frequency (vibrational modes and thermochemistry), or Fukui indices (reactivity and charge analysis).",
+        body: "Choose QC Calculation (geometry optimisation, single-point energy, or frequencies), Fukui Indices, Conformers, BDE (bond dissociation energies), Torsion Scan, or Micro-pKa.",
       },
       {
         title: "Select the method",
-        body: "For fast approximate results, choose GFN2-xTB (semiempirical, runs in seconds). For higher accuracy, choose a DFT functional such as B3LYP-D3 or ωB97X-D. Set the basis set (def2-SVP for optimisation, def2-TZVP for single-point accuracy). Set the charge and multiplicity to match your molecule.",
+        body: "For fast approximate results, choose GFN2-xTB. For higher accuracy, choose a composite method such as r2SCAN-3c, a DFT functional such as ωB97X-D3, or a coupled-cluster method. Set the charge and multiplicity to match your molecule.",
       },
       {
         title: "Set the solvent (optional)",
@@ -320,18 +318,18 @@
       },
       {
         title: "Review results",
-        body: "The results page shows: optimised geometry (viewable in Mol*), orbital energies, partial charges (Mulliken and RESP), Fukui indices mapped onto the molecular surface, and vibrational frequencies with a simulated IR spectrum if a frequency calculation was run.",
+        body: "The results page shows: optimised geometry (viewable in Mol*), orbital energies, partial charges (Mulliken and CHELPG), and vibrational frequencies with a simulated IR spectrum if a frequency calculation was run.",
       },
     ],
     outputs: [
       "Optimised geometry (.xyz)",
-      "Partial charges (Mulliken / RESP)",
+      "Partial charges (Mulliken / CHELPG)",
       "Frontier molecular orbital energies (HOMO, LUMO, gap)",
-      "Fukui f+ / f− indices",
+      "Fukui f+ / f− indices (Fukui jobs)",
       "Vibrational frequencies and IR spectrum (frequency jobs)",
     ],
     tips: [
-      "For charge generation before docking, use GFN2-xTB — it is fast and gives good partial charges for most drug-like molecules.",
+      "Pre-optimise with GFN2-xTB before a DFT job. It is fast and gives DFT a better starting geometry.",
       "If a DFT job fails with SCF convergence errors, try increasing the SCF iterations or switching to a smaller basis set for the initial optimisation.",
     ],
     sections: [
@@ -363,11 +361,15 @@
         body: "Open Ligand-X in the browser and go to Agents. Connections, permissions, pending approvals, budgets and recent agent activity all live there. The launcher has no assistant settings.",
       },
       {
-        title: "Create a connection",
+        title: "Let the assistant set itself up (recommended)",
+        body: "Agents shows one sentence to give your assistant. The assistant adds Ligand-X to its own settings and sends a connection request with a short code. Check the code in Agents, choose projects and permissions, and approve. The assistant's configuration then holds no key, and you can skip the next two steps."
+      },
+      {
+        title: "Or create a connection by hand",
         body: "Click New Connection. Name it after the assistant, choose whether it reaches only selected projects or the whole workspace, pick a lifetime (4 to 24 hours) and a daily plan limit. By default a connection can see projects, prepare inputs, read jobs and draft plans; it cannot start anything. Tick Submit jobs only if you want the assistant to start calculations you have approved.",
       },
       {
-        title: "Paste the configuration into a dedicated session",
+        title: "Paste the generated configuration (manual connections)",
         body: "Copy the generated configuration and merge its mcpServers.ligand-x block into Claude MCP settings, Codex MCP servers, or Cursor .cursor/mcp.json, then restart the assistant if needed. The configuration contains a secret key: never share it or commit it. Prefer a dedicated assistant session that only connects to Ligand-X.",
       },
       {

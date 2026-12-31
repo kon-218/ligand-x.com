@@ -155,7 +155,7 @@ const API_GROUPS = [
 const AuthenticationSection = () => (
   <>
     <div className="callout" style={{ marginBottom: 24 }}>
-      <strong>Authentication:</strong> Pass your API key as the <code>X-API-Key</code> header on all authenticated requests. Obtain a key via <code>POST /api/auth/login</code>. The following routes are public (no key required): <code>GET /</code>, <code>GET /health</code>, <code>GET /api/services/health</code>, <code>POST /api/auth/login</code>, <code>GET /api/auth/me</code>, <code>GET /api/license/status</code>, and the WebSocket endpoint.
+      <strong>Authentication:</strong> Pass your API key as the <code>X-API-Key</code> header on all authenticated requests. Obtain a key via <code>POST /api/auth/login</code>. The following routes are public (no key required): <code>GET /</code>, <code>GET /health</code>, <code>GET /api/services/health</code>, and <code>POST /api/auth/login</code>. The WebSocket endpoint authenticates in its first message instead.
     </div>
 
     <Endpoint method="POST" path="/api/auth/login" desc="Exchange username and password for an API token.">
@@ -169,7 +169,7 @@ const AuthenticationSection = () => (
 }`} />
     </Endpoint>
 
-    <Endpoint method="GET" path="/api/auth/me" desc="Return the authenticated user's username, license tier, and enabled modules. Public — returns guest info when no key is provided.">
+    <Endpoint method="GET" path="/api/auth/me" desc="Return the authenticated user's username, appearance settings, license details, and enabled modules.">
       <JsonExample label="200 Response" json={`{
   "username": "admin",
   "license": { "tier": "academic", "expiry": "2027-05-20" },
@@ -177,7 +177,7 @@ const AuthenticationSection = () => (
 }`} />
     </Endpoint>
 
-    <Endpoint method="GET" path="/api/license/status" desc="Return the raw license record and list of enabled module keys. Public.">
+    <Endpoint method="GET" path="/api/license/status" desc="Return the license details and module state for this installation.">
       <JsonExample label="200 Response" json={`{
   "license": { "tier": "academic", "holder": "Local workstation", "expiry": "2027-05-20" },
   "modules": ["docking", "md", "boltz2", "qc", "abfe", "rbfe"]
@@ -556,7 +556,7 @@ const PocketsSection = () => (
 const JobsSection = () => (
   <>
     <div className="callout" style={{ marginBottom: 24 }}>
-      <strong>Job types:</strong> <code>docking</code>, <code>docking_batch</code>, <code>md</code>, <code>boltz2</code>, <code>boltz2_batch</code>, <code>admet</code>, <code>qc</code>, <code>abfe</code>, <code>abfe_atm</code>, <code>rbfe</code>, <code>rbfe_mapping_preview</code>, <code>reinvent_campaign</code>. Pro job types (<code>abfe</code>, <code>abfe_atm</code>, <code>rbfe</code>, <code>rbfe_mapping_preview</code>, <code>reinvent_campaign</code>) require a valid Academic or Pro license.
+      <strong>Common job types:</strong> <code>structure_prep</code>, <code>pocket_finder</code>, <code>docking</code>, <code>docking_batch</code>, <code>md</code>, <code>boltz2</code>, <code>boltz2_batch</code>, <code>admet</code>, <code>qc</code>, <code>abfe</code>, <code>abfe_atm</code>, <code>rbfe</code>, <code>rbfe_mapping_preview</code>, <code>reinvent_campaign</code>. Pro job types (<code>boltz2</code>, <code>boltz2_batch</code>, <code>admet</code>, <code>qc</code>, <code>abfe</code>, <code>abfe_atm</code>, <code>rbfe</code>, <code>rbfe_mapping_preview</code>, <code>reinvent_campaign</code>) require a valid Academic or Pro license.
     </div>
 
     <Endpoint method="POST" path="/api/jobs/submit/{job_type}" desc="Submit a new job. The request body is forwarded to the appropriate Celery task or microservice. Returns 403 if the job type requires a license you don't have.">
@@ -566,7 +566,7 @@ const JobsSection = () => (
       <ParamTable title="Request body" rows={[
         { name: 'project_id',      type: 'UUID',    req: true,  desc: 'Project to associate the job with.' },
         { name: 'molecule_name',   type: 'string',  req: false, desc: 'Human-readable label. Up to 255 characters.' },
-        { name: 'timeout_seconds', type: 'integer', req: false, desc: '30–14 400 seconds. Service-specific defaults apply.' },
+        { name: 'timeout_seconds', type: 'integer', req: false, desc: 'At least 30 seconds, up to the longest limit this installation allows. Service-specific defaults apply.' },
       ]} />
       <p style={{ fontSize: 13.5, color: 'var(--muted)', margin: '0 0 8px' }}>Any additional fields in the body are passed through to the Celery task (protein paths, ligand SMILES, docking parameters, etc.).</p>
       <JsonExample label="201 Response" json={`{
@@ -593,13 +593,13 @@ const JobsSection = () => (
 }`} />
     </Endpoint>
 
-    <Endpoint method="GET" path="/api/jobs/{job_id}" desc="Full job record with live Celery state sync. Also detects stale jobs (>60 min old with no Celery record) and marks them failed.">
+    <Endpoint method="GET" path="/api/jobs/{job_id}" desc="Full job record with live Celery state sync.">
       <ParamTable title="Path parameters" rows={[
         { name: 'job_id', type: 'string', req: true, desc: 'Job ID.' },
       ]} />
     </Endpoint>
 
-    <Endpoint method="GET" path="/api/jobs/list" desc="List jobs with optional filtering and pagination. Syncs live Celery state into results.">
+    <Endpoint method="GET" path="/api/jobs/list" desc="List jobs with optional filtering and pagination. Syncs live Celery state into results, and marks a job failed when its task is lost and it is older than the limit for its job type.">
       <ParamTable title="Query parameters" rows={[
         { name: 'job_type', type: 'string',  req: false, desc: 'Filter by job type.' },
         { name: 'status',   type: 'string',  req: false, desc: 'Filter by status: pending, running, completed, failed, cancelled.' },
@@ -620,20 +620,22 @@ const JobsSection = () => (
       ]} />
     </Endpoint>
 
-    <Endpoint method="POST" path="/api/jobs/resume/rbfe/{job_id}" desc="Resume an RBFE job after docking validation. The job must be in docking_ready status.">
+    <Endpoint method="POST" path="/api/jobs/resume/rbfe/{job_id}" desc="Resume an RBFE job after docking validation. The job must be paused at the docking_ready stage.">
       <ParamTable title="Path parameters" rows={[
         { name: 'job_id', type: 'string', req: true, desc: 'RBFE job ID.' },
       ]} />
     </Endpoint>
 
-    <Endpoint method="POST" path="/api/jobs/{job_id}/cancel" desc="Request job cancellation. Sends a Celery revoke signal and updates the database record to cancelled. For QC jobs, also notifies the QC service.">
+    <Endpoint method="POST" path="/api/jobs/{job_id}/cancel" desc="Cancel a job that has not finished. The cancellation is recorded first and the running process is then told to stop; termination_verified says whether the stop has been confirmed. Call again to re-check. Returns 409 for a completed or failed job.">
       <ParamTable title="Path parameters" rows={[
         { name: 'job_id', type: 'string', req: true, desc: 'Job ID.' },
       ]} />
       <JsonExample label="200 Response" json={`{
   "job_id": "b3a7f…",
   "status": "cancelled",
-  "message": "Cancellation requested"
+  "termination_verified": true,
+  "termination": { /* details */ },
+  "message": "Cancellation recorded; process termination verified"
 }`} />
     </Endpoint>
 
@@ -651,7 +653,7 @@ const JobsSection = () => (
 }`} />
     </Endpoint>
 
-    <Endpoint method="POST" path="/api/jobs/recover/{job_id}" desc="Recover an ABFE or RBFE job whose output files are complete on disk but whose database status shows failure.">
+    <Endpoint method="POST" path="/api/jobs/recover/{job_id}" desc="Recover an ABFE or RBFE job whose results are complete on disk but whose record still shows it running. Completed, failed, and cancelled records are not changed.">
       <ParamTable title="Path parameters" rows={[
         { name: 'job_id', type: 'string', req: true, desc: 'ABFE or RBFE job ID.' },
       ]} />
@@ -670,14 +672,14 @@ const JobsSection = () => (
       ]} />
     </Endpoint>
 
-    <Endpoint method="DELETE" path="/api/jobs/{job_id}" desc="Delete the job database record. Output files on disk are not removed.">
+    <Endpoint method="DELETE" path="/api/jobs/{job_id}" desc="Remove a job from view. Its results and audit history are retained.">
       <ParamTable title="Path parameters" rows={[
         { name: 'job_id', type: 'string', req: true, desc: 'Job ID.' },
       ]} />
-      <JsonExample label="200 Response" json={`{ "job_id": "b3a7f…", "status": "deleted" }`} />
+      <JsonExample label="200 Response" json={`{ "job_id": "b3a7f…", "status": "tombstoned", "scientific_evidence_retained": true }`} />
     </Endpoint>
 
-    <Endpoint method="POST" path="/api/jobs/cleanup-stale" desc="Mark orphaned running/pending jobs from previous sessions as failed. A job is considered stale when its Celery task is no longer known to the broker.">
+    <Endpoint method="POST" path="/api/jobs/cleanup-stale" desc="Mark orphaned running/pending jobs from previous sessions as failed. A job is stale when its task is no longer known to the broker and it is older than the limit for its job type.">
       <JsonExample label="200 Response" json={`{ "cleaned": 3, "message": "Marked 3 stale jobs as failed" }`} />
     </Endpoint>
   </>
@@ -815,10 +817,10 @@ const ServiceRoutesSection = () => (
           ['/api/alignment/*', 'Alignment',      '8007', 'Protein structure alignment'],
           ['/api/ketcher/*',   'Ketcher',        '8008', 'Cheminformatics: convert, validate, generate3d'],
           ['/api/abfe/*',      'ABFE',           '8010', 'Pro · Absolute binding free energy (alchemical)'],
-          ['/api/rbfe/*',      'RBFE',           '8011', 'Pro · Relative binding free energy (LOMAP)'],
-          ['/api/pocket-finder/*', 'Pocket Finder', '8012', 'P2Rank / DeepPocket binding site prediction'],
+          ['/api/rbfe/*',      'RBFE',           '8011', 'Pro · Relative binding free energy'],
+          ['/api/pocket-finder/*', 'Pocket Finder', '8012', 'fpocket / P2Rank / DeepPocket binding site prediction'],
           ['/api/reinvent/*',  'REINVENT',       '8013', 'Pro · Generative molecule design campaigns'],
-          ['/api/msa/*',       'MSA',            '—',    '11 min proxy timeout; sequence alignment generation'],
+          ['/api/msa/*',       'MSA',            '8009',    '11 min proxy timeout; sequence alignment generation'],
         ].map(([prefix, service, port, notes]) => (
           <tr key={prefix}>
             <td><code style={{ fontSize: 12 }}>{prefix}</code></td>
@@ -905,7 +907,7 @@ const ServiceRoutesProSection = () => (
   <>
     <p style={{ fontSize: 14.5, color: 'var(--ink-2)', lineHeight: 1.7 }}>
       Pro routes are entitlement-gated in the gateway via <code>entitlement_for_path()</code> from
-      <code> ligand-x/lib/licensing/module_registry.py</code>. Requests to these prefixes return
+      <code> ligand-x/lib/entitlements/module_registry.py</code>. Requests to these prefixes return
       <code> 403 license_required</code> when the license does not include the required module.
     </p>
     <table className="port-table">
@@ -991,8 +993,8 @@ API_PREFIX_ROUTES = {
           ['MSA proxy timeout', 'ligand-x/gateway/routers/msa.py', '660 seconds'],
           ['Default service timeout', 'ligand-x/lib/common/timeouts.py', '300 seconds'],
           ['HTTP read timeout', 'ligand-x/lib/common/timeouts.py', '600 seconds'],
-          ['Auth-exempt routes', 'ligand-x/gateway/main.py', '/, /health, /api/services/health, /api/auth/*, /api/license/status, /api/jobs/ws*'],
-          ['License gating', 'ligand-x/lib/licensing/module_registry.py', 'Longest matching pro prefix wins'],
+          ['Auth-exempt routes', 'ligand-x/gateway/main.py', '/, /health, /api/services/health, /api/auth/login'],
+          ['License gating', 'ligand-x/lib/entitlements/module_registry.py', 'Longest matching pro prefix wins'],
         ].map(([rule, source, value]) => (
           <tr key={rule}>
             <td>{rule}</td>
