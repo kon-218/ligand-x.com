@@ -521,7 +521,7 @@ const RequirementsView = ({ page, sectionRefs }) => {
         />
         <NextCard
           title="First launch"
-          desc="Account, license, Download & continue, Start services, and Open Ligand-X."
+          desc="License, account, Launch Ligand-X, Start stack, and Open Ligand-X."
           icon="network"
           onClick={() => window.__navDocs && window.__navDocs("first-launch")}
         />
@@ -560,15 +560,14 @@ const FirstLaunchView = ({ page, sectionRefs }) => {
 
       <h2 id="wizard" ref={setRef("wizard")}>First-run setup</h2>
       <p>
-        On first launch the launcher walks through account, license, and services.
+        On first launch the launcher walks through License, Account, Services and Review.
         Use Back to return to earlier steps without discarding progress.
       </p>
       <DocsStepList steps={page.wizardSteps} />
 
       <h2 id="download" ref={setRef("download")}>Downloading images</h2>
       <p>
-        Choosing <strong>Download &amp; continue</strong> (or <strong>Continue</strong> when images
-        are already present) runs the following sequence. Progress appears in the download log.
+        Choose <strong>Launch Ligand-X</strong> on Review. If images are missing, the launcher downloads them. Progress appears in the download log.
       </p>
       <DocsStepList steps={page.pullSteps} />
 
@@ -819,7 +818,7 @@ const CustomConfigurationView = ({ page, sectionRefs }) => {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 16 }}>
         <NextCard
           title="First launch"
-          desc="Account, license, Download & continue, Start services, and Open Ligand-X."
+          desc="License, account, Launch Ligand-X, Start stack, and Open Ligand-X."
           icon="network"
           onClick={() => window.__navDocs && window.__navDocs("first-launch")}
         />
@@ -1438,8 +1437,8 @@ const DocsPage = () => {
                   {/* First run */}
                   <h2 id="first-run" ref={(r) => sectionRefs.current['first-run'] = r}>First run</h2>
                   <p>
-                    Desktop users: open the launcher, create an account, choose Free or import a license,
-                    select services, then <strong>Download &amp; continue</strong>, <strong>Start services</strong>,
+                    Desktop users: open the launcher, choose Free or import a license, create a local account,
+                    select services, then <strong>Launch Ligand-X</strong>, <strong>Start stack</strong>,
                     and <strong>Open Ligand-X</strong>. Headless installs can verify Compose health endpoints after{" "}
                     <code>docker compose up</code>.
                   </p>
@@ -1468,7 +1467,7 @@ const DocsPage = () => {
                     />
                     <NextCard
                       title="First launch"
-                      desc="Account, license, Download & continue, Start services, and Open Ligand-X."
+                      desc="License, account, Launch Ligand-X, Start stack, and Open Ligand-X."
                       icon="network"
                       onClick={() => switchToGettingStartedPage("first-launch")}
                     />

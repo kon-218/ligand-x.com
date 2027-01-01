@@ -15,33 +15,33 @@
     desc: "Import a raw PDB structure, remove unwanted components, add hydrogens, and produce a modeling-ready receptor.",
     isPro: false,
     prereqs: [
-      "A raw PDB file or PDB accession code (e.g. 4W52)",
+      "A local PDB file, or a PDB accession with remote access enabled (for example 4W52)",
       "A project already created in Ligand-X",
     ],
     steps: [
       {
         title: "Open or create a project",
-        body: "From the Ligand-X dashboard, click New project and give it a name. Your proteins, molecules, pockets, and job results will all live inside this project.",
+        body: "Open Projects, choose New Project, enter a name and select Create & open. Your proteins, molecules, pockets, and job results will all live inside this project.",
       },
       {
         title: "Import your protein",
-        body: "In the project sidebar, click Proteins → Import. Paste a PDB accession code to fetch directly from the RCSB, or upload a local .pdb or .cif file. Ligand-X parses the structure and lists all detected components (chains, waters, ions, metals, co-crystallised ligands).",
+        body: "Open Input → Upload, select a local PDB or CIF file and choose Load structure. This creates a temporary viewer tab. To register a PDB accession instead, use Project details → Targets → Add Protein. Fetching from RCSB requires remote access.",
       },
       {
         title: "Review detected components",
-        body: "The component panel shows every non-protein entity. Check which waters, ions, and co-ligands you want to keep or remove. Hover any component to highlight it in the Mol* viewer.",
+        body: "Open Protein Cleaning. Choose Current for the loaded structure, check the filename and select Continue to see Options.",
       },
       {
         title: "Configure cleaning options",
-        body: "Click Clean protein to open the job form. Toggle the options you need: Remove waters, Remove ions, Add missing hydrogens, Fix missing residues (PDBFixer), Remove original ligands. You can keep co-crystallised metals when they are part of the active site.",
+        body: "Turn Keep water on to retain water, or off to request removal. Review Build missing internal loops, Build terminal tails, pH, the handling of existing hydrogens and Components to keep before continuing.",
       },
       {
         title: "Submit the job",
-        body: "Click Run cleaning. The job is dispatched to the FastAPI gateway and processed by the protein-prep worker. A progress banner appears in the top bar; the job is also listed under Jobs in the sidebar.",
+        body: "Select Continue to reach Execute, then Run protein cleaning. Follow the calculation in Results Browser.",
       },
       {
         title: "Review and use the output",
-        body: "When the job completes, the cleaned structure appears in the Mol* viewer. Check the summary panel for a diff of removed/added atoms. Click Download to save cleaned.pdb, or click Find pockets to proceed directly to pocket detection.",
+        body: "Inspect Results and compare the prepared structure with your input. Check the components you wanted to retain before choosing a binding site.",
       },
     ],
     outputs: [
@@ -50,7 +50,7 @@
     ],
     tips: [
       "If residues are missing from a loop, enable Fix missing residues before docking — gaps cause steric clashes.",
-      "Keep crystallographic waters in the binding site if they mediate key contacts; disable Remove waters selectively per-residue.",
+      "Check whether a water of interest is retained before interpreting contacts.",
     ],
     sections: [
       { id: "prereqs",    title: "Prerequisites" },
@@ -76,23 +76,23 @@
     steps: [
       {
         title: "Add a ligand to the molecule library",
-        body: "Go to Molecules → Import. Paste a SMILES string (e.g. CC1=CC=CC=C1) or upload an SDF file. For a new structure, click Edit in Ketcher to draw the molecule from scratch. Ligand-X generates a 3D conformer automatically using RDKit.",
+        body: "Open Input → SMILES, enter a molecule and choose Generate 3D Structure. Check the result in your project Library. To draw a molecule instead, open Editor.",
       },
       {
-        title: "Run pocket finding (or define a custom box)",
-        body: "From your cleaned protein, click Find pockets. The pocket finder (fpocket) ranks candidate binding sites by druggability score and marks each with a transparent surface in the viewer. Select the pocket you want to target, or click Manual box to drag a custom search volume directly in the viewer.",
+        title: "Open molecular docking",
+        body: "Return to the prepared protein tab in Viewer. In Overview choose Dock a ligand. In Selection, check the protein and select Single Ligand. Choose Existing and select the ligand you saved.",
       },
       {
-        title: "Open the docking job form",
-        body: "With a pocket selected, click Dock. The form pre-fills the receptor path, search box coordinates, and box size from the pocket. Verify they look correct in the preview panel.",
+        title: "Check the search settings",
+        body: "Continue to Parameters. Record the scoring function, exhaustiveness and pose count shown for this run. Compare scores only under matched settings.",
       },
       {
-        title: "Select ligands and configure Vina",
-        body: "Choose one or more ligands from your molecule library for this run. Under Vina parameters, set exhaustiveness (default 8), max poses (default 9), and energy range. Higher exhaustiveness is slower but finds more diverse poses.",
+        title: "Confirm the search region",
+        body: "In Grid Box, check that the center and dimensions cover your intended binding site. If using a saved pocket, confirm that it belongs to this receptor.",
       },
       {
         title: "Submit the docking job",
-        body: "Click Run docking. Each ligand is prepared with Meeko (adds charges, sets rotatable bonds) and docked independently. Job progress streams to the jobs panel.",
+        body: "Continue to Execute, review the inputs and click Run docking. Follow the job in Results Browser.",
       },
       {
         title: "Review poses and interactions",
@@ -109,7 +109,7 @@
       "Interaction summary (H-bonds, hydrophobics, pi contacts)",
     ],
     tips: [
-      "If scores are all worse than −5 kcal/mol, the search box may be misplaced — try increasing box size or running pocket finding again.",
+      "A docking score is a ranking aid under the chosen protocol. A more negative score with an implausible pose does not establish binding. Compare controls, pose geometry and the intended pocket before changing the box.",
       "For fragment screening, set exhaustiveness to 4 to increase throughput; for lead optimisation, use 16+.",
     ],
     sections: [
@@ -347,9 +347,9 @@
     path: "/docs/guides/ai-assistant/",
     eyebrow: "Guide · Automation",
     time: "8 min",
-    desc: "Connect Claude Code, Claude Desktop, Codex, or Cursor to a local Ligand-X workspace from the Agents page in the browser, with every calculation approved by you in Ligand-X.",
+    desc: "Connect Claude Code, Claude Desktop, Codex, or Cursor to a local Ligand-X workspace from the Agents page in the browser, with approval per plan or in advance through a limited budget.",
     seoDescription:
-      "Connect Claude Code, Codex, or Cursor to a local Ligand-X workspace over MCP; every calculation approved by you in the app. Free self-hosted guide.",
+      "Connect Claude Code, Codex, or Cursor to a local Ligand-X workspace over MCP; approve plans individually or within a budget. Free self-hosted guide.",
     isPro: false,
     prereqs: [
       "Ligand-X running (services started from the launcher)",
@@ -360,7 +360,7 @@
     steps: [
       {
         title: "Open Agents in Ligand-X",
-        body: "Open Ligand-X in the browser and go to Agents. Connections, permissions, pending approvals, budgets and recent agent activity all live there. The launcher has no assistant settings.",
+        body: "Open Ligand-X in the browser and go to Agents. Connections, permissions, pending approvals, budgets and recent agent activity all live there. For example, a connection allowed to work within a budget may run the named calculation within that limit without another prompt. The budget cannot authorize a different calculation. Revoke the connection in Agents to stop future access.",
       },
       {
         title: "Create a connection",

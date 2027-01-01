@@ -5,7 +5,7 @@
 // Loaded as a plain script before docs.jsx, and require()d by scripts/build-site.js.
 // Keep responsibilities split:
 //   requirements            → what you need before install
-//   first-launch            → account, license, pull, Start, Open (everyday users)
+//   first-launch            → license, account, services, review, pull, Start, Open (everyday users)
 //   configuration           → .env.production and launcher behaviour (technical)
 //   first-configuration / custom-configuration → hubs for older URLs (hidden from nav)
 
@@ -122,7 +122,7 @@
         },
         {
           title: "License file",
-          body: "Free edition needs no license. Academic and Pro licenses are signed files imported in the launcher. You can finish requirements and install Free first, then import a license later.",
+          body: "For noncommercial work, Free requires no license file. Academic and Pro licenses are signed files imported in the launcher. You can finish requirements and install Free first, then import a license later.",
         },
       ],
       tips: [
@@ -154,10 +154,10 @@
       path: "/docs/first-launch/",
       eyebrow: "Documentation · Getting started",
       time: "8 min",
-      desc: "Open the Ligand-X launcher for the first time: create an account, choose a license and modules, download images, start services, and open the app.",
+      desc: "Choose a license, create a local account, select services and review the setup. Download missing images, start the stack and open the app.",
       seoTitle: "First launch — Ligand-X launcher setup",
       seoDescription:
-        "First-time Ligand-X launcher setup: local account, license, module selection, Download & continue, Start services, and Open Ligand-X at localhost:8080.",
+        "First-time Ligand-X launcher setup: license, local account, module selection, Launch Ligand-X, Start stack, and Open Ligand-X at localhost:8080.",
       sections: [
         { id: "overview", title: "Overview" },
         { id: "wizard", title: "First-run setup" },
@@ -167,21 +167,25 @@
         { id: "next", title: "Next steps" },
       ],
       overview: [
-        "After Docker is ready and the launcher is installed, first run walks through local account, license, and module selection. The launcher installs the runtime if needed, writes secrets, pulls selected images, then lets you Start services and Open Ligand-X.",
+        "After Docker is ready and the launcher is installed, first run walks through license, local account, and module selection. The launcher installs the runtime if needed, writes secrets, pulls selected images, then lets you Start stack and Open Ligand-X.",
         "For .env.production editing, port remapping behaviour, and worker tuning, use Configuration.",
       ],
       wizardSteps: [
-        {
-          title: "Account",
-          body: "Create the local web UI username, optional email, and password (minimum 8 characters). Values are written to .env.production as LIGANDX_USERNAME and LIGANDX_PASSWORD. The default username suggestion is admin — you will use these credentials after Open Ligand-X.",
-        },
         {
           title: "License",
           body: "Continue with Free, or import a signed Academic or Pro license. The launcher verifies the signature before unlocking Pro service groups. You can import a license later from the Free/edition badge without reinstalling.",
         },
         {
+          title: "Account",
+          body: "Create a local username and password for the browser. Save these credentials for sign-in. No vendor account is needed.",
+        },
+        {
           title: "Services",
           body: "Choose which service groups to download. Core is always required. Docking and Molecular Dynamics are free and selected by default. Pro groups unlock only with the matching entitlement. See Requirements for download sizes and GPU needs before selecting heavy modules.",
+        },
+        {
+          title: "Review",
+          body: "Check the selected modules and storage needs. Choose Launch Ligand-X to finish setup and download any missing images.",
         },
       ],
       pullSteps: [
@@ -199,15 +203,15 @@
         },
         {
           title: "Pull selected Docker images",
-          body: "Click Download & continue (or Continue if images are already present). Only selected service groups are pulled from GHCR. Progress streams in the download log. GPU-required groups fail clearly if no NVIDIA GPU is detected — deselect them and retry.",
+          body: "Choose Launch Ligand-X on Review. Only selected service groups are pulled from GHCR. Progress streams in the download log. GPU-required groups fail clearly if no NVIDIA GPU is detected — deselect them and retry.",
         },
         {
           title: "Ready to start",
-          body: "When the download finishes, the launcher marks first-run complete, stores selectedGroups, and shows Ready to start. Images are installed; containers are not running yet.",
+          body: "The wizard closes after saving your selections. Check stack status before opening the app.",
         },
       ],
       startSteps: [
-        "Click Start services. The launcher resolves port conflicts if needed, fits CPU limits to your machine, brings selected Compose services up, and reconciles database credentials when volumes already exist.",
+        "Click Start stack. The launcher resolves port conflicts if needed, fits CPU limits to your machine, brings selected Compose services up, and reconciles database credentials when volumes already exist.",
         "Wait until the status shows Ligand-X is running (services healthy).",
         "Click Open Ligand-X. The browser opens the reverse-proxy entry (APP_PORT, default 8080). Log in with the account you created in the Account step — do not bookmark localhost:3000.",
       ],
@@ -225,15 +229,15 @@
       seoSections: [
         [
           "First-run setup",
-          "On first launch the Ligand-X launcher walks through local account, license, and service selection. Free users continue without a license file; Academic and Pro licenses unlock entitled modules.",
+          "On first launch the Ligand-X launcher walks through license, local account, and service selection. Free users continue without a license file; Academic and Pro licenses unlock entitled modules.",
         ],
         [
           "Downloading images",
-          "Download & continue installs the signed runtime bundle if needed, generates production secrets, saves your UI credentials, pulls selected Docker images from GHCR, and stores module selection.",
+          "Launch Ligand-X installs the signed runtime bundle if needed, generates production secrets, saves your UI credentials, pulls selected Docker images from GHCR, and stores module selection.",
         ],
         [
           "Start and Open Ligand-X",
-          "After images are installed, Start services brings up the selected Compose services. Open Ligand-X opens the reverse-proxy entry (APP_PORT, default 8080) so you can log in with the account created earlier.",
+          "After images are installed, Start stack brings up the selected Compose services. Open Ligand-X opens the reverse-proxy entry (APP_PORT, default 8080) so you can log in with the account created earlier.",
         ],
         [
           "Runtime location",
@@ -426,7 +430,7 @@
         {
           id: "first-launch",
           title: "First launch",
-          desc: "Account, license, Download & continue, Start services, and Open Ligand-X.",
+          desc: "License, account, Launch Ligand-X, Start stack, and Open Ligand-X.",
         },
         {
           id: "configuration",
@@ -475,7 +479,7 @@
         {
           id: "first-launch",
           title: "First launch",
-          desc: "Account, license, Download & continue, Start services, and Open Ligand-X.",
+          desc: "License, account, Launch Ligand-X, Start stack, and Open Ligand-X.",
         },
       ],
       seoSections: [

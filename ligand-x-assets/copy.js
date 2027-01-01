@@ -130,7 +130,7 @@
         sections: [
           [
             "Free — the core workbench",
-            "Structure preparation, pocket finding, molecular docking, molecular dynamics, MSA, the molecule library, the visual workflow canvas, and alignment tools are free with no license file and no account.",
+            "Structure preparation, pocket finding, molecular docking, molecular dynamics, MSA, the molecule library, the visual workflow canvas, and alignment tools are available for noncommercial use without a license file or vendor account.",
           ],
           [
             "Academic — every module, no cost",
@@ -156,7 +156,7 @@
         sections: [
           [
             "Desktop launcher",
-            "Choose the release for your operating system, install Docker, complete account and module setup, then Start services and Open Ligand-X.",
+            "Choose the release for your operating system, install Docker, complete account and module setup, then Start stack and Open Ligand-X.",
           ],
           [
             "Command-line installation",
@@ -227,7 +227,7 @@
         eyebrow: "Molecular docking",
         h1: "Molecular docking with AutoDock Vina, free on your hardware.",
         lede:
-          "Prepare receptors, find pockets, dock single ligands or libraries, and inspect ranked poses in one self-hosted workbench — no account, no cloud upload.",
+          "Prepare receptors, find pockets, dock single ligands or libraries, and inspect ranked poses in one self-hosted workbench — no vendor account, no cloud upload.",
         seo: {
           title: "Free Molecular Docking with AutoDock Vina — Ligand-X",
           description:
@@ -340,7 +340,7 @@
         faqs: [
           {
             q: "Is the docking → MD path free?",
-            a: "Yes. The structure-based loop from preparation through docking into MD is free with no license file and no account.",
+            a: "Yes. The structure-based loop from preparation through docking into MD is free for noncommercial use. Commercial use of Core requires an agreement.",
           },
           {
             q: "How is this different from a docking-only GUI?",
