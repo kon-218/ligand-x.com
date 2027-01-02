@@ -393,8 +393,9 @@ const CredibilityBand = () => (
     <div className="container">
       <div className="hero-meta" style={{ margin: 0, padding: '18px 0', justifyContent: 'center' }}>
         <span>Built with Open Source tools</span>
-        <span>No account, no cloud dependency</span>
-        <span>Always free for Academics</span>
+        <span>Local sign-in, no vendor account</span>
+        <span>Free for qualifying academics</span>
+        <a href="/docs/benchmarks/docking/">Docking validation status</a>
       </div>
     </div>
   </section>
@@ -731,7 +732,7 @@ const INSTALL_STEPS = [
   ["01", "Install Docker", "Docker Desktop or Docker Engine + Compose plugin"],
   ["02", "Open the Ligand-X launcher", "Download the launcher for your OS. No terminal needed."],
   ["03", "Select modules and download", "Enable Free modules, or add licensed Pro modules"],
-  ["04", "Start services, then Open Ligand-X", "App entry is localhost:8080 by default (APP_PORT)"],
+  ["04", "Start stack, then Open Ligand-X", "App entry is localhost:8080 by default (APP_PORT)"],
 ];
 
 const QuickStartSection = () => (
@@ -755,14 +756,14 @@ const QuickStartSection = () => (
         tabs={[
           {
             label: "desktop",
-            copy: "Install Docker\nOpen Ligand-X launcher\nSelect modules\nDownload & continue\nStart services\nOpen Ligand-X",
+            copy: "Install Docker\nOpen Ligand-X launcher\nSelect modules\nLaunch Ligand-X\nStart stack\nOpen Ligand-X",
             content: (
               <>
                 <Comment># Desktop path</Comment>{"\n"}
                 <Cmd>Install Docker Desktop or Docker Engine</Cmd>{"\n"}
                 <Cmd>Open the Ligand-X launcher</Cmd>{"\n"}
                 <Cmd>Select Free or licensed Pro modules</Cmd>{"\n"}
-                <Cmd>Download & continue → Start services → Open Ligand-X</Cmd>{"\n"}
+                <Cmd>Launch Ligand-X → Start stack → Open Ligand-X</Cmd>{"\n"}
                 <span style={{ color: "var(--code-success)" }}>ready at http://localhost:8080</span>
               </>
             ),

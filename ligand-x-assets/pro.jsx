@@ -43,16 +43,16 @@ const DOORS = [
   {
     id: "evaluating",
     kicker: "Deciding whether this fits",
-    title: "Start on the free core",
-    body: "Preparation, pocket finding, docking, and molecular dynamics need no license, no account, and no license file. Install it and run a target you already know before you talk to anyone.",
+    title: "Evaluate Core for noncommercial work",
+    body: "For noncommercial work, Core needs no license file. Use the local sign-in you create in the launcher. For a commercial evaluation, contact us first to scope a license covering Core and any Pro modules.",
     cta: null, // uses CTA.download
     nav: "download",
   },
   {
     id: "commercial",
     kicker: "Company or contract research",
-    title: "Commercial Pro, scoped to you",
-    body: "Licensed by Ligand-X Inc. and quoted per organization — it depends on which modules you need, how many installs, and what support you want. Tell us the workflow and we will come back with a scope and a number.",
+    title: "Commercial Core and Pro",
+    body: "Commercial use of Core also requires a license. Tell us your workflow, modules, installation count and support needs for an evaluation scope and quote.",
     cta: "Talk about commercial licensing",
     topic: "Commercial Pro modules",
     nav: "contact",
@@ -155,7 +155,7 @@ const EditionMatrix = () => {
                   <td>{isPro ? CELL.no : CELL.yes}</td>
                   <td className="academic">{CELL.yes}</td>
                   <td className="commercial">
-                    {isPro ? <span className="px-cell scoped">By agreement</span> : CELL.yes}
+                    <span className="px-cell scoped">By agreement</span>
                   </td>
                 </tr>
               );
@@ -231,8 +231,7 @@ const ProPage = () => {
           <EditionMatrix />
 
           <p className="px-matrix-note">
-            Commercial licenses cover the modules named in your agreement, so the third column
-            depends on your scope. Free modules never require a license file.
+            A commercial agreement must cover Core as well as any selected Pro modules. A check mark describes module availability. See the <a href="/legal/license/">software license</a> for use terms.
           </p>
         </div>
       </section>

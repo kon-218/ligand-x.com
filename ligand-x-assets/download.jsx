@@ -55,12 +55,12 @@ const OS_OPTIONS = [
 const INSTALL_PATHS = [
   {
     title: "Desktop launcher",
-    desc: "Downloads runtime files, imports a license when available, pulls selected images, then starts Ligand-X.",
+    desc: "Download missing images through the launcher, then start the stack and open the app.",
     code: `# Recommended desktop path
 # 1. Install Docker and keep it running
 # 2. Pick your OS above and download the launcher
-# 3. Open it → account → license → services
-# 4. Download & continue → Start services → Open Ligand-X
+# 3. Open it → License → Account → Services → Review
+# 4. Launch Ligand-X → Start stack → Open Ligand-X
 
 # Linux only, after download
 chmod +x ligandx-linux-amd64.AppImage
@@ -182,7 +182,7 @@ const AFTER_DOWNLOAD = [
   },
   {
     title: "First launch",
-    desc: "Account, license, Download & continue, Start services, then Open Ligand-X.",
+    desc: "License, account, Launch Ligand-X, Start stack, then Open Ligand-X.",
     href: "/docs/first-launch/",
     page: "docs",
     path: "/docs/first-launch/",
@@ -208,9 +208,13 @@ const DownloadPage = () => {
             Get Ligand-X with the desktop launcher.
           </h1>
           <p style={{ color: 'var(--muted)', fontSize: 17, maxWidth: 720, margin: 0 }}>
-            The install path is launcher-first. The launcher pulls selected Core/Free and licensed Pro
-            container images, writes local configuration, then opens the app at localhost:8080
-            (APP_PORT) when you choose Open Ligand-X.
+            Install Docker first. For Core and docking, plan for 16 GB RAM and 50 GB free disk.
+            Allow 100 GB or more for MD or Pro, plus space for trajectories. CPU docking needs no GPU.
+            GPU-only modules require supported NVIDIA hardware. <a href="/docs/requirements/">Check requirements</a>
+          </p>
+          <p>
+            Sign in with the local account you create in the launcher. Commercial use of Core
+            requires an agreement. <a href="/pro/">Discuss a commercial evaluation</a>.
           </p>
         </div>
       </section>
